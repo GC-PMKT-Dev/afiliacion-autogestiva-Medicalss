@@ -1,0 +1,70 @@
+# docker-compose de DESARROLLO — plantilla de la skill trabajo-local.
+# No tiene relación con el docker-compose.yml de producción (ese es propio de
+# cada servidor y está en .gitignore). Acá todo corre con datos de prueba:
+# base propia en un volumen local, puertos en 127.0.0.1, código con hot-reload.
+#
+# Uso:
+#   cp backend/.env.example backend/.env
+#   cp backend/config/db.js.example backend/config/db.js
+#   cp frontend/.env.local.example frontend/.env.local
+#   docker compose -f docker-compose.local.yml up -d --build
+#   docker compose -f docker-compose.local.yml logs -f backend
+#
+# Para empezar de cero (borra la base local, no toca nada de producción):
+#   docker compose -f docker-compose.local.yml down -v
+
+services:
+  db:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: desarrollo
+      MYSQL_DATABASE: venta_autogestiva_local
+    ports:
+      - "127.0.0.1:4043:3306"
+    volumes:
+      - venta-autogestiva-local-db:/var/lib/mysql
+      - ./backend/db-init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-pdesarrollo"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile.dev
+    env_file:
+      - backend/.env
+    environment:
+      DB_HOST: db
+      DB_USER: root
+      DB_PASSWORD: desarrollo
+      DB_NAME: venta_autogestiva_local
+    ports:
+      - "127.0.0.1:4042:4042"
+    volumes:
+      - ./backend:/app/backend
+      - /app/backend/node_modules
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    env_file:
+      - frontend/.env.local
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+      - /app/.next
+    depends_on:
+      - backend
+
+volumes:
+  venta-autogestiva-local-db:

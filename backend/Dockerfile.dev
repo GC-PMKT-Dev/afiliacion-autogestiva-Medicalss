@@ -1,0 +1,32 @@
+# Dockerfile de desarrollo — plantilla de la skill trabajo-local.
+# A diferencia del Dockerfile de producción (que no está en este repo: es
+# específico de cada servidor), este no copia el código: se monta como
+# volumen desde docker-compose.local.yml y nodemon lo recarga solo.
+FROM node:22.23.4-alpine
+
+RUN apk add --no-cache python3 make g++ bash \
+    chromium \
+    nss \
+    freetype \
+    harfbuzz \
+    ca-certificates \
+    ttf-freefont
+
+ENV PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium-browser
+ENV PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true
+ENV CHOKIDAR_USEPOLLING=true
+
+WORKDIR /app/backend
+
+COPY backend/package*.json ./
+RUN npm install && npm install -g nodemon@3
+
+RUN mkdir -p uploads/polizas/documentos uploads/avatars uploads/temp && \
+    chmod -R 777 uploads
+
+EXPOSE 4042
+
+# El `npm install` de acá (no solo el de arriba) es a propósito: si alguien
+# agrega una dependencia nueva a package.json, se instala al levantar de
+# nuevo sin pedir un rebuild de la imagen.
+CMD ["sh", "-c", "npm install --no-audit --no-fund && nodemon server.js"]

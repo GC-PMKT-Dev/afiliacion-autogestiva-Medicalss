@@ -32,11 +32,33 @@ Nada de lo que hagas en tu máquina o en tu rama toca producción.
    (Twilio, OpenAI, Gecros, VaFirma, MercadoPago, Google) son **opcionales en local**: dejalas vacías y esas
    funciones quedan deshabilitadas, no rompen el arranque.
 
-5. **Falta todavía (no está resuelto en este repo):** un `docker-compose` de desarrollo con base de datos propia
-   y datos de prueba. Hoy no hay forma de levantar el proyecto de punta a punta solo con lo que está acá — avisale
-   a quien te pasó este repo para que te dé una base de arranque o para priorizar esa parte. Mientras tanto, para
-   tocar un archivo puntual y ver el diff, alcanza con tener Node 22 instalado y correr `npm install` dentro de
-   `backend/` y de `frontend/`.
+5. Levantá todo con Docker:
+
+   ```bash
+   docker compose -f docker-compose.local.yml up -d --build
+   docker compose -f docker-compose.local.yml logs -f backend
+   ```
+
+   La primera vez tarda unos minutos: se construyen las imágenes, se crea la base `venta_autogestiva_local`
+   y se cargan el esquema (`backend/db-init/01-schema.sql`), los catálogos de referencia (provincias,
+   localidades, planes — `02-catalogos.sql`) y dos usuarios de prueba (`03-usuarios-prueba.sql`).
+
+6. Abrí **http://localhost:3000/login** y entrá con:
+   - **admin@local.test** / **Prueba123!** (rol admin)
+   - **backoffice@local.test** / **Prueba123!** (rol back office)
+
+Si algo de esto no anda, avisá: es un error de esta guía y lo corregimos para el próximo.
+
+Comandos útiles:
+
+| Para | Comando |
+|---|---|
+| Ver los logs | `docker compose -f docker-compose.local.yml logs -f backend` (o `frontend`, `db`) |
+| Apagar | `docker compose -f docker-compose.local.yml down` |
+| Empezar con la base vacía de nuevo | `docker compose -f docker-compose.local.yml down -v && docker compose -f docker-compose.local.yml up -d` |
+| Entrar a la base | `docker compose -f docker-compose.local.yml exec db mysql -uroot -pdesarrollo venta_autogestiva_local` |
+| Lint del frontend | `docker compose -f docker-compose.local.yml exec frontend npm run lint` |
+| Tests | No hay tests reales todavía (`backend/package.json` tiene un placeholder) |
 
 ## Cada tarea, paso a paso
 
@@ -105,8 +127,10 @@ quedás en cada bloque, guardá y confirmá el merge. Si dudás, preguntá antes
 
 ## Pendiente conocido (no es responsabilidad de quien clona)
 
-- No hay `docker-compose` de desarrollo ni seed de datos de prueba todavía: fase 2 de la metodología, sin
-  terminar.
+- `backend/db-init/01-schema.sql` es una foto del esquema de testing del 2026-12-15: si alguien agrega una
+  migración nueva en `backend/migrations/`, hay que aplicarla también a mano en la base local (no hay un
+  `db:migrate` que lo automatice todavía).
 - No hay CI (`.github/workflows`) ni plantilla de Pull Request: fase 3, sin empezar.
+- No hay tests automáticos (`backend/package.json` tiene un placeholder).
 - Producción (`/var/www/cober360-venta-autogestiva`) corre una rama que no está en GitHub, con cambios sin
   commitear: hay que sincronizarla antes de que el deploy desde `main` sea seguro.

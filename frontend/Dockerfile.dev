@@ -1,0 +1,19 @@
+# Dockerfile de desarrollo — plantilla de la skill trabajo-local.
+# El de producción (frontend/Dockerfile, no está en este repo) hace build
+# standalone de Next; acá corremos "next dev" con el código montado como
+# volumen, para hot-reload real.
+FROM node:22-alpine
+WORKDIR /app
+RUN corepack enable
+
+COPY package.json pnpm-lock.yaml ./
+RUN pnpm install --frozen-lockfile
+
+EXPOSE 3000
+ENV PORT=3000
+ENV HOSTNAME=0.0.0.0
+
+# El `pnpm install` de acá (no solo el de arriba) es a propósito: si alguien
+# agrega una dependencia nueva, se instala al levantar de nuevo sin pedir un
+# rebuild de la imagen. Usa el lockfile commiteado, no genera uno nuevo.
+CMD ["sh", "-c", "pnpm install --frozen-lockfile && pnpm dev"]

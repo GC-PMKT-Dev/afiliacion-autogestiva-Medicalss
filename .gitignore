@@ -46,11 +46,9 @@ node_modules/
 backend/node_modules/
 frontend/node_modules/
 
-# Archivos de lock (pueden variar según el gestor de paquetes)
-package-lock.json
-yarn.lock
-pnpm-lock.yaml
-*.lock
+# Lockfiles: SÍ se versionan acá (a diferencia de otros proyectos Cober360)
+# para que un clon limpio instale las mismas versiones que corren en el
+# servidor — ver backend/package-lock.json y frontend/pnpm-lock.yaml.
 
 # ========================================
 # 🏗️ ARCHIVOS DE BUILD Y COMPILACIÓN
