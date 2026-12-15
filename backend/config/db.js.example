@@ -1,0 +1,21 @@
+// Plantilla de la skill trabajo-local. Copiá este archivo a backend/config/db.js
+// (ese archivo está en .gitignore porque antes difería entre servidores; hoy
+// solo lee variables de entorno, así que el contenido es siempre este mismo).
+const mysql = require('mysql2');
+require('dotenv').config();
+
+const pool = mysql.createPool({
+  host: process.env.DB_HOST,
+  user: process.env.DB_USER,
+  password: process.env.DB_PASSWORD,
+  database: process.env.DB_NAME,
+  dateStrings: true,
+  multipleStatements: true,
+  flags: '-FOUND_ROWS',
+  waitForConnections: true,
+  connectionLimit: 50,
+  queueLimit: 100,
+  connectTimeout: 30000
+}).promise();
+
+module.exports = pool;
