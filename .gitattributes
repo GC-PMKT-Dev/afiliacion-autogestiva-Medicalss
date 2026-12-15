@@ -1,0 +1,19 @@
+# .gitattributes — plantilla de la skill trabajo-local.
+# Todo el texto con fin de línea LF, también en Windows: los scripts .sh con CRLF
+# fallan dentro de los contenedores ("/bin/sh^M: bad interpreter").
+* text=auto eol=lf
+
+*.bat  text eol=crlf
+*.cmd  text eol=crlf
+*.ps1  text eol=crlf
+
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.ico  binary
+*.pdf  binary
+*.woff binary
+*.woff2 binary
+*.xlsx binary
+*.zip  binary

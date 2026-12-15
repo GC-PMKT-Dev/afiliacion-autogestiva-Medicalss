@@ -78,6 +78,7 @@ backups/*.sql.gz
 
 # Archivos temporales
 *.bak
+*.bak-*
 *.swp
 *.swo
 *.tmp
@@ -204,5 +205,3 @@ scripts/deploy-production.sh
 scripts/backup-prod.sh
 # Exportes de bases de leads (datos personales, Ley 25.326): nunca al repo
 backend/BBDD*.csv
-*.bak-coberflow
-*.bak*
