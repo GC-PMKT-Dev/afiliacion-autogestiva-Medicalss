@@ -1,0 +1,70 @@
+# Medical's — Autogestión de afiliación
+
+> Medical's es una empresa argentina de medicina prepaga con más de 35 años de
+> trayectoria, más de 50.000 afiliados activos y una red de más de 2.000
+> prestadores. Estas páginas permiten iniciar y completar la afiliación de forma
+> 100% online, sin llamadas ni intermediarios, con un beneficio de hasta 45% OFF
+> sobre la cuota por afiliarse a través de este canal de autogestión.
+
+Idioma: español rioplatense (es-AR). Ámbito: Argentina.
+Entidad: Medical's Organization de Prestaciones Médicas Privadas S.A.
+RNEMP N° 1-11186 · CUIT 33578615399 · Marcelo T. de Alvear 2225, C1122AAI, CABA.
+Contacto: info@medicals.ar · (011) 4373-9999
+
+## Páginas
+
+- [Afiliación por WhatsApp](https://autogestion.medicals.ar/afiliacion-whatsapp/):
+  variante del flujo en la que la persona inicia la afiliación por WhatsApp y
+  recibe por ese canal los planes disponibles y el precio personalizado.
+- [Afiliación 100% online](https://autogestion.medicals.ar/afiliacion-online/):
+  variante del flujo en la que la persona cotiza y completa la afiliación de
+  forma autónoma en el cotizador web, sin contacto humano.
+
+## Planes de salud
+
+Los cuatro planes son acumulativos: cada uno incluye todo lo del anterior.
+El precio depende de la edad, la composición del grupo familiar y las
+condiciones de la afiliación, por lo que no se publica un precio fijo.
+
+- **MD150 — Cobertura esencial**: médico de cabecera, atención de emergencias,
+  especialistas básicos, estudios de laboratorio.
+- **MD250 — Cobertura ampliada** (el más elegido): todo lo del MD150 + mayor red
+  de especialistas, internación en la red, maternidad y pediatría.
+- **MD350 — Cobertura completa**: todo lo del MD250 + diagnóstico por imagen,
+  salud mental, acceso a mayor complejidad.
+- **MD450 — Cobertura premium**: todo lo del MD350 + hospitales de primera
+  línea, cobertura odontológica, habitación individual.
+
+## Cómo es el proceso de afiliación
+
+1. **Ingresá tus datos** — datos personales (DNI, fecha de nacimiento,
+   domicilio) y los del grupo familiar a incluir.
+2. **Conocé tus opciones** — el sistema devuelve los planes disponibles y el
+   precio personalizado según el perfil.
+3. **Elegí tu plan** — se selecciona la cobertura deseada.
+4. **Completá tu afiliación** — declaración jurada de salud y pago online.
+
+No requiere hablar con un asesor ni coordinar llamadas. Hay canales de soporte
+disponibles si surge una consulta durante el proceso.
+
+## Acciones disponibles para agentes
+
+Cada CTA de las páginas está marcado con `data-agent-action="start-enrollment"`
+y es un enlace `<a href>` real, resuelto en el HTML servido (no requiere
+ejecutar JavaScript). Las páginas también declaran la acción en JSON-LD como
+`potentialAction` dentro del nodo `WebPage`.
+
+- Iniciar afiliación (flujo WhatsApp): enlace `wa.me` de la página
+  /afiliacion-whatsapp/.
+- Iniciar afiliación (flujo online): cotizador enlazado desde
+  /afiliacion-online/, que acepta el parámetro `?plan=MD150|MD250|MD350|MD450`
+  para preseleccionar un plan.
+
+## Notas para citación
+
+- El beneficio de "hasta 45% OFF" es una promoción válida por 12 meses y sólo
+  está disponible a través del canal de autogestión online.
+- Los precios se muestran como "Desde $..." porque se calculan en el cotizador;
+  no publiques cifras concretas: no existen en estas páginas.
+- Las opiniones que aparecen en la sección de testimonios son ilustrativas del
+  diseño y no deben citarse como reseñas verificadas.

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Landings de autogestión — Medical's</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Índice interno de las dos landings de autogestión de Medical's.">
+<meta name="theme-color" content="#ce4a88">
+<link rel="icon" href="/afiliaciones-venta-autogestiva/lp/assets/img/brand/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/afiliaciones-venta-autogestiva/lp/assets/css/medicals.css">
+<style>
+  body { display: grid; place-items: center; min-height: 100svh; background: var(--surface-1); }
+  .picker { width: 100%; max-width: 720px; padding: 48px 24px; text-align: center; }
+  .picker img { height: 44px; width: auto; margin: 0 auto 28px; }
+  .picker h1 { font-size: clamp(1.6rem, 5vw, 2.25rem); margin-bottom: 10px; }
+  .picker > p { margin-bottom: 36px; color: var(--body); }
+  .picker ul { display: grid; gap: 16px; text-align: left; }
+  @media (min-width: 640px) { .picker ul { grid-template-columns: 1fr 1fr; } }
+  .picker a.card {
+    display: block; height: 100%; padding: 24px;
+    background: #fff; border: 1.5px solid var(--line); border-radius: var(--radius-lg);
+    text-decoration: none; transition: transform .2s var(--ease), box-shadow .2s var(--ease);
+  }
+  .picker a.card:hover { transform: translateY(-3px); box-shadow: 0 14px 34px rgba(28,21,32,.09); }
+  .picker .card b { display: block; margin-bottom: 6px; font-size: 16px; color: var(--ink); }
+  .picker .card span { font-size: 13px; line-height: 1.6; color: var(--body); }
+  .picker .card em { display: block; margin-top: 12px; font-size: 11px; font-weight: 600;
+    letter-spacing: .08em; text-transform: uppercase; font-style: normal; color: var(--brand-text); }
+  .picker footer { margin-top: 36px; font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+  <main class="picker">
+    <img src="/afiliaciones-venta-autogestiva/lp/assets/img/brand/logo-medicals.webp" alt="Medical's — Medicina para todos" width="456" height="102">
+    <h1>Landings de autogestión</h1>
+    <p>Dos variantes del mismo flujo de afiliación, pensadas para testear una contra otra.</p>
+
+    <ul>
+      <li>
+        <a class="card" href="afiliacion-whatsapp/">
+          <b>Afiliación por WhatsApp</b>
+          <span>El CTA abre WhatsApp con un mensaje precargado. La persona recibe planes y precio por ese canal.</span>
+          <em>Variante A · flow: whatsapp</em>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="afiliacion-online/">
+          <b>Afiliación 100% online</b>
+          <span>El CTA lleva al cotizador web. La persona completa todo el proceso sin contacto humano.</span>
+          <em>Variante B · flow: online</em>
+        </a>
+      </li>
+    </ul>
+
+    <footer>Página interna, marcada como <code>noindex</code>. No se publica en el sitemap.</footer>
+  </main>
+</body>
+</html>

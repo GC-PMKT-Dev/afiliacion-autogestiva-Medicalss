@@ -1,0 +1,66 @@
+# Medical's — landings de autogestión
+#
+# Configuración para hosting Apache / LiteSpeed (cPanel, Plesk y similares).
+# Se sube por FTP junto con el resto y no hay nada más que configurar.
+# Cada bloque va dentro de un IfModule: si el módulo no está, se ignora y el
+# sitio sigue funcionando igual.
+
+# --- Índice de directorio ----------------------------------------------------
+DirectoryIndex index.html
+
+# --- Compresión --------------------------------------------------------------
+# Lo que más pesa acá es texto (HTML, CSS, JS). Sin esto se sirven sin comprimir.
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml \
+      application/javascript application/json image/svg+xml
+</IfModule>
+
+<IfModule mod_brotli.c>
+  AddOutputFilterByType BROTLI_COMPRESS text/html text/css text/plain text/xml \
+      application/javascript application/json image/svg+xml
+</IfModule>
+
+# --- Caché -------------------------------------------------------------------
+# Los archivos de /assets/ no llevan hash en el nombre: si cambiás uno,
+# renombralo (medicals.v2.css) o bajá el max-age, o los visitantes seguirán
+# viendo el viejo hasta un año.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(css|js|woff2|webp|jpe?g|png|svg)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+
+  # Las fuentes se piden en modo CORS aunque sean del mismo origen.
+  <FilesMatch "\.woff2$">
+    Header set Access-Control-Allow-Origin "*"
+  </FilesMatch>
+
+  # El HTML se revalida siempre: es lo que cambia cuando editás textos o CTAs.
+  <FilesMatch "\.html$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+
+  # Sólo tiene efecto sobre HTTPS; sobre HTTP los navegadores lo ignoran.
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+</IfModule>
+
+# --- Tipos MIME que algunos hostings viejos no traen -------------------------
+<IfModule mod_mime.c>
+  AddType image/webp .webp
+  AddType font/woff2 .woff2
+</IfModule>
+
+# --- No servir la documentación ----------------------------------------------
+# El README es para el equipo, no para los visitantes.
+<FilesMatch "\.(md|markdown)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>

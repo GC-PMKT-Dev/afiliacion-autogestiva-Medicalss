@@ -1,0 +1,364 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  /* Medical's — identidad de marca. Solo se usa en el funnel de autogestión
+     (app/autogestion/**, components/autogestion/**). Extraído 1:1 de
+     public/lp/assets/css/medicals.css. No interviene en el tema
+     shadcn (--primary, etc.) de las pantallas de staff. */
+  --font-poppins: var(--font-poppins-local), 'Poppins', system-ui, -apple-system,
+    'Segoe UI', Roboto, sans-serif;
+
+  --color-brand: #ce4a88;
+  --color-brand-dark: #8e2458;
+  --color-brand-cta: #c4407e;
+  --color-brand-text: #be3a76;
+  --color-brand-soft: #fdeef6;
+  --color-brand-soft-2: #f5e4f0;
+  --color-brand-border: #f5cfe2;
+  --color-heading: #404040;
+  --color-ink: #1c1520;
+  --color-ink-2: #3e3040;
+  --color-body: #574a52;
+  --color-brand-muted: #7a6470;
+  --color-surface-1: #f8f0f5;
+  --color-surface-2: #fdf8fb;
+  --color-line: #ede0ea;
+  --color-line-soft: #f5eaf2;
+  --color-footer: #0d1117;
+  --color-plan-1: #949494;
+  --color-plan-2: #99a7ce;
+  --color-plan-3: #233253;
+  --color-plan-4: #333333;
+
+  --radius-brand: 8px;
+  --radius-brand-lg: 16px;
+  --radius-brand-xl: 20px;
+
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-info-foreground: var(--info-foreground);
+  --color-info: var(--info);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning: var(--warning);
+  --color-success-foreground: var(--success-foreground);
+  --color-success: var(--success);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  color-scheme: light;
+  --background: oklch(0.985 0.002 250);
+  --foreground: oklch(0.23 0.02 260);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.23 0.02 260);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.23 0.02 260);
+  --primary: oklch(0.52 0.2 264);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.965 0.004 255);
+  --secondary-foreground: oklch(0.3 0.02 260);
+  --muted: oklch(0.965 0.004 255);
+  --muted-foreground: oklch(0.53 0.02 258);
+  --accent: oklch(0.955 0.012 264);
+  --accent-foreground: oklch(0.4 0.06 264);
+  --destructive: oklch(0.58 0.22 25);
+  --destructive-foreground: oklch(0.99 0 0);
+  --success: oklch(0.62 0.15 155);
+  --success-foreground: oklch(0.99 0 0);
+  --warning: oklch(0.76 0.15 78);
+  --warning-foreground: oklch(0.28 0.05 78);
+  --info: oklch(0.6 0.14 245);
+  --info-foreground: oklch(0.99 0 0);
+  --border: oklch(0.915 0.006 258);
+  --input: oklch(0.915 0.006 258);
+  --ring: oklch(0.52 0.2 264);
+  --chart-1: oklch(0.52 0.2 264);
+  --chart-2: oklch(0.68 0.13 190);
+  --chart-3: oklch(0.76 0.15 78);
+  --chart-4: oklch(0.62 0.15 155);
+  --chart-5: oklch(0.6 0.2 320);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.99 0.003 258);
+  --sidebar-foreground: oklch(0.3 0.02 260);
+  --sidebar-primary: oklch(0.52 0.2 264);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.955 0.012 264);
+  --sidebar-accent-foreground: oklch(0.4 0.06 264);
+  --sidebar-border: oklch(0.915 0.006 258);
+  --sidebar-ring: oklch(0.52 0.2 264);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.17 0.012 260);
+  --foreground: oklch(0.96 0.003 260);
+  --card: oklch(0.205 0.014 262);
+  --card-foreground: oklch(0.96 0.003 260);
+  --popover: oklch(0.205 0.014 262);
+  --popover-foreground: oklch(0.96 0.003 260);
+  --primary: oklch(0.66 0.18 264);
+  --primary-foreground: oklch(0.16 0.02 264);
+  --secondary: oklch(0.26 0.015 262);
+  --secondary-foreground: oklch(0.96 0.003 260);
+  --muted: oklch(0.26 0.015 262);
+  --muted-foreground: oklch(0.7 0.02 260);
+  --accent: oklch(0.3 0.03 264);
+  --accent-foreground: oklch(0.9 0.03 264);
+  --destructive: oklch(0.7 0.19 22);
+  --destructive-foreground: oklch(0.16 0.02 22);
+  --success: oklch(0.72 0.15 155);
+  --success-foreground: oklch(0.16 0.03 155);
+  --warning: oklch(0.8 0.14 78);
+  --warning-foreground: oklch(0.2 0.04 78);
+  --info: oklch(0.7 0.13 245);
+  --info-foreground: oklch(0.16 0.03 245);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: oklch(0.66 0.18 264);
+  --chart-1: oklch(0.66 0.18 264);
+  --chart-2: oklch(0.7 0.12 190);
+  --chart-3: oklch(0.8 0.14 78);
+  --chart-4: oklch(0.72 0.15 155);
+  --chart-5: oklch(0.7 0.18 320);
+  --sidebar: oklch(0.2 0.014 262);
+  --sidebar-foreground: oklch(0.9 0.005 260);
+  --sidebar-primary: oklch(0.66 0.18 264);
+  --sidebar-primary-foreground: oklch(0.16 0.02 264);
+  --sidebar-accent: oklch(0.3 0.03 264);
+  --sidebar-accent-foreground: oklch(0.9 0.03 264);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.66 0.18 264);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    color-scheme: dark;
+    --background: oklch(0.17 0.012 260);
+    --foreground: oklch(0.96 0.003 260);
+    --card: oklch(0.205 0.014 262);
+    --card-foreground: oklch(0.96 0.003 260);
+    --popover: oklch(0.205 0.014 262);
+    --popover-foreground: oklch(0.96 0.003 260);
+    --primary: oklch(0.66 0.18 264);
+    --primary-foreground: oklch(0.16 0.02 264);
+    --secondary: oklch(0.26 0.015 262);
+    --secondary-foreground: oklch(0.96 0.003 260);
+    --muted: oklch(0.26 0.015 262);
+    --muted-foreground: oklch(0.7 0.02 260);
+    --accent: oklch(0.3 0.03 264);
+    --accent-foreground: oklch(0.9 0.03 264);
+    --destructive: oklch(0.7 0.19 22);
+    --destructive-foreground: oklch(0.16 0.02 22);
+    --success: oklch(0.72 0.15 155);
+    --success-foreground: oklch(0.16 0.03 155);
+    --warning: oklch(0.8 0.14 78);
+    --warning-foreground: oklch(0.2 0.04 78);
+    --info: oklch(0.7 0.13 245);
+    --info-foreground: oklch(0.16 0.03 245);
+    --border: oklch(1 0 0 / 10%);
+    --input: oklch(1 0 0 / 12%);
+    --ring: oklch(0.66 0.18 264);
+    --chart-1: oklch(0.66 0.18 264);
+    --chart-2: oklch(0.7 0.12 190);
+    --chart-3: oklch(0.8 0.14 78);
+    --chart-4: oklch(0.72 0.15 155);
+    --chart-5: oklch(0.7 0.18 320);
+    --sidebar: oklch(0.2 0.014 262);
+    --sidebar-foreground: oklch(0.9 0.005 260);
+    --sidebar-primary: oklch(0.66 0.18 264);
+    --sidebar-primary-foreground: oklch(0.16 0.02 264);
+    --sidebar-accent: oklch(0.3 0.03 264);
+    --sidebar-accent-foreground: oklch(0.9 0.03 264);
+    --sidebar-border: oklch(1 0 0 / 10%);
+    --sidebar-ring: oklch(0.66 0.18 264);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Raíz del funnel de autogestión: fija tipografía Poppins, color de texto y
+     fondo de marca, y un anillo de foco consistente. Solo aplica dentro de
+     app/autogestion (ver app/autogestion/layout.tsx). Medical's es solo modo
+     claro: el funnel ya no emite la clase .dark. */
+  .autogestion-root {
+    font-family: var(--font-poppins);
+    color: var(--color-body);
+    background: #ffffff;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  .autogestion-root :where(a, button, summary, [tabindex]):focus-visible {
+    outline: 3px solid var(--color-brand-text);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* El autocompletado del navegador pinta los inputs con un gris propio
+     (-webkit-autofill), que rompía el look de marca (se veía feo en DNI /
+     Teléfono). No se puede setear background-color en :-webkit-autofill: se
+     tapa con un box-shadow inset. El !important es necesario porque el
+     `focus:ring` de Tailwind también usa box-shadow y ganaría por capa. */
+  .autogestion-root input:-webkit-autofill,
+  .autogestion-root input:-webkit-autofill:hover,
+  .autogestion-root input:-webkit-autofill:focus,
+  .autogestion-root input:-webkit-autofill:active,
+  .autogestion-root textarea:-webkit-autofill,
+  .autogestion-root select:-webkit-autofill {
+    -webkit-text-fill-color: var(--color-ink) !important;
+    -webkit-box-shadow: 0 0 0 1000px var(--color-surface-1) inset !important;
+    box-shadow: 0 0 0 1000px var(--color-surface-1) inset !important;
+    caret-color: var(--color-ink);
+    border-color: var(--color-line) !important;
+    transition: background-color 9999s ease-in-out 0s;
+  }
+  .autogestion-root input:autofill,
+  .autogestion-root textarea:autofill {
+    -webkit-text-fill-color: var(--color-ink) !important;
+    box-shadow: 0 0 0 1000px var(--color-surface-1) inset !important;
+  }
+}
+
+/* Dropdown de Google Places Autocomplete (LocalidadAutocomplete). Google lo
+   inyecta como hijo directo de <body>, fuera de .autogestion-root, así que el
+   estilo va global. `body > .pac-container` gana en especificidad al <style>
+   que inyecta la librería sin usar !important. */
+body > .pac-container {
+  margin-top: 6px;
+  padding: 6px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-brand-lg);
+  box-shadow: 0 18px 40px rgba(28, 21, 32, 0.12);
+  background: #ffffff;
+  font-family: var(--font-poppins);
+  z-index: 60;
+  overflow: hidden;
+  /* Dentro de un Dialog modal (backoffice › Editar póliza) el contenido fuera
+     del popup puede quedar sin eventos de puntero; las sugerencias sí los necesitan. */
+  pointer-events: auto;
+}
+/* Cada sugerencia: lugar a la izquierda (lo tipeado en color de marca) y la
+   zona (provincia/ciudad) chica a la derecha, como en el diseño del inicio. */
+body > .pac-container .pac-item {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 11px 12px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--color-brand-muted);
+  border-top: 0;
+  border-radius: 10px;
+  cursor: pointer;
+}
+body > .pac-container .pac-item:hover,
+body > .pac-container .pac-item-selected {
+  background: var(--color-brand-soft);
+}
+body > .pac-container .pac-item-query {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-right: 0;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--color-ink);
+}
+body > .pac-container .pac-item-query ~ span {
+  flex: 0 1 auto;
+  max-width: 55%;
+  margin-left: auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: right;
+}
+body > .pac-container .pac-matched {
+  color: var(--color-brand-cta);
+  font-weight: 600;
+}
+body > .pac-container .pac-icon {
+  display: none;
+}
+
+/* Toasts (sonner, richColors) en el funnel de autogestión: éxito e info con los
+   colores de Medical's en vez del verde/azul por defecto. El Toaster es global
+   (app/layout.tsx) y se renderiza fuera de .autogestion-root, así que se acota
+   con :has(); staff no se ve afectado. Advertencias y errores mantienen su color.
+   Fuera de @layer y con más especificidad que [data-sonner-toaster][data-sonner-theme]. */
+body:has(.autogestion-root) [data-sonner-toaster] {
+  --success-bg: var(--color-brand-soft, #fdeef6);
+  --success-border: var(--color-brand-border, #f5cfe2);
+  --success-text: var(--color-brand-text, #be3a76);
+  --info-bg: var(--color-surface-2, #fdf8fb);
+  --info-border: var(--color-brand-border, #f5cfe2);
+  --info-text: var(--color-heading, #404040);
+}
+
+/* Destello del campo al que se lleva el foco cuando falta completarlo
+   (components/autogestion/poliza/faltantes.tsx). */
+@keyframes campo-foco {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(220, 38, 38, 0);
+  }
+  25% {
+    box-shadow: 0 0 0 5px rgba(220, 38, 38, 0.28);
+  }
+}
+.campo-foco {
+  animation: campo-foco 1.4s ease-out 1;
+}

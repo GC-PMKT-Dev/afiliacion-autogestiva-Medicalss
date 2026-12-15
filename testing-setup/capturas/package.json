@@ -1,0 +1,13 @@
+{
+  "name": "capturas-mapa-visual",
+  "private": true,
+  "description": "Capturas de cada paso del funnel para la pestaña «Mapa visual» (ver ../README.md)",
+  "scripts": {
+    "capturar": "node capturar.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "mysql2": "^3.11.0",
+    "puppeteer-core": "^23.11.1"
+  }
+}

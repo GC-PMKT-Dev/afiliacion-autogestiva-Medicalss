@@ -1,0 +1,200 @@
+{
+  "version": "7.0",
+  "screens": [
+    {
+      "id": "DATOS_GRUPO",
+      "title": "Cotizá tu grupo familiar",
+      "terminal": true,
+      "success": true,
+      "data": {},
+      "layout": {
+        "type": "SingleColumnLayout",
+        "children": [
+          { "type": "TextHeading", "text": "Datos del titular" },
+          { "type": "TextBody", "text": "Cargá tus datos y los de tu grupo familiar (hasta 3 integrantes más)." },
+          {
+            "type": "Form",
+            "name": "form",
+            "children": [
+              {
+                "type": "TextInput",
+                "name": "nombre_apellido",
+                "label": "Nombre y apellido del titular",
+                "input-type": "text",
+                "required": true
+              },
+              {
+                "type": "TextInput",
+                "name": "edad",
+                "label": "Edad del titular",
+                "input-type": "number",
+                "required": true
+              },
+              {
+                "type": "TextInput",
+                "name": "email",
+                "label": "E-mail",
+                "input-type": "email",
+                "required": true
+              },
+              {
+                "type": "TextInput",
+                "name": "dni",
+                "label": "DNI del titular (sin puntos)",
+                "input-type": "number",
+                "required": true
+              },
+              {
+                "type": "RadioButtonsGroup",
+                "name": "zona",
+                "label": "¿Dónde viven?",
+                "required": true,
+                "data-source": [
+                  { "id": "CABA", "title": "CABA (Ciudad de Buenos Aires)" },
+                  { "id": "AMBA", "title": "AMBA / GBA (Gran Buenos Aires)" },
+                  { "id": "OTRA", "title": "Otra provincia" }
+                ]
+              },
+              {
+                "type": "RadioButtonsGroup",
+                "name": "tipo_afiliacion",
+                "label": "¿Cómo se van a afiliar?",
+                "required": true,
+                "data-source": [
+                  { "id": "particular", "title": "Particular / Autónomo" },
+                  { "id": "recibo_sueldo", "title": "En relación de dependencia" },
+                  { "id": "monotributo", "title": "Monotributista" }
+                ]
+              },
+              {
+                "type": "TextInput",
+                "name": "sueldo_bruto",
+                "label": "Sueldo bruto mensual del titular ($)",
+                "input-type": "number",
+                "helper-text": "Lo usamos para calcular el aporte de obra social.",
+                "visible": "${form.tipo_afiliacion == 'recibo_sueldo'}"
+              },
+              {
+                "type": "Dropdown",
+                "name": "categoria_monotributo",
+                "label": "Categoría de monotributo del titular",
+                "visible": "${form.tipo_afiliacion == 'monotributo'}",
+                "data-source": [
+                  { "id": "A", "title": "Categoría A" },
+                  { "id": "B", "title": "Categoría B" },
+                  { "id": "C", "title": "Categoría C" },
+                  { "id": "D", "title": "Categoría D" },
+                  { "id": "E", "title": "Categoría E" },
+                  { "id": "F", "title": "Categoría F" },
+                  { "id": "G", "title": "Categoría G" },
+                  { "id": "H", "title": "Categoría H" },
+                  { "id": "I", "title": "Categoría I" },
+                  { "id": "J", "title": "Categoría J" },
+                  { "id": "K", "title": "Categoría K" },
+                  { "id": "A exento", "title": "Categoría A (exento)" },
+                  { "id": "B exento", "title": "Categoría B (exento)" }
+                ]
+              },
+              {
+                "type": "Dropdown",
+                "name": "cantidad_total",
+                "label": "¿Cuántas personas en total? (con vos)",
+                "required": true,
+                "data-source": [
+                  { "id": "2", "title": "2 personas" },
+                  { "id": "3", "title": "3 personas" },
+                  { "id": "4", "title": "4 personas" }
+                ]
+              },
+
+              { "type": "TextHeading", "text": "Integrante 2" },
+              {
+                "type": "TextInput",
+                "name": "edad_integrante_2",
+                "label": "Edad del integrante 2",
+                "input-type": "number",
+                "visible": "${form.cantidad_total == '2' || form.cantidad_total == '3' || form.cantidad_total == '4'}"
+              },
+              {
+                "type": "RadioButtonsGroup",
+                "name": "vinculo_persona_2",
+                "label": "Vínculo del integrante 2",
+                "visible": "${form.cantidad_total == '2' || form.cantidad_total == '3' || form.cantidad_total == '4'}",
+                "data-source": [
+                  { "id": "conyuge", "title": "Cónyuge / Pareja" },
+                  { "id": "hijo", "title": "Hijo/a" },
+                  { "id": "familiar_a_cargo", "title": "Familiar a cargo" }
+                ]
+              },
+
+              { "type": "TextHeading", "text": "Integrante 3", "visible": "${form.cantidad_total == '3' || form.cantidad_total == '4'}" },
+              {
+                "type": "TextInput",
+                "name": "edad_integrante_3",
+                "label": "Edad del integrante 3",
+                "input-type": "number",
+                "visible": "${form.cantidad_total == '3' || form.cantidad_total == '4'}"
+              },
+              {
+                "type": "RadioButtonsGroup",
+                "name": "vinculo_persona_3",
+                "label": "Vínculo del integrante 3",
+                "visible": "${form.cantidad_total == '3' || form.cantidad_total == '4'}",
+                "data-source": [
+                  { "id": "conyuge", "title": "Cónyuge / Pareja" },
+                  { "id": "hijo", "title": "Hijo/a" },
+                  { "id": "familiar_a_cargo", "title": "Familiar a cargo" }
+                ]
+              },
+
+              { "type": "TextHeading", "text": "Integrante 4", "visible": "${form.cantidad_total == '4'}" },
+              {
+                "type": "TextInput",
+                "name": "edad_integrante_4",
+                "label": "Edad del integrante 4",
+                "input-type": "number",
+                "visible": "${form.cantidad_total == '4'}"
+              },
+              {
+                "type": "RadioButtonsGroup",
+                "name": "vinculo_persona_4",
+                "label": "Vínculo del integrante 4",
+                "visible": "${form.cantidad_total == '4'}",
+                "data-source": [
+                  { "id": "conyuge", "title": "Cónyuge / Pareja" },
+                  { "id": "hijo", "title": "Hijo/a" },
+                  { "id": "familiar_a_cargo", "title": "Familiar a cargo" }
+                ]
+              },
+
+              {
+                "type": "Footer",
+                "label": "Ver planes disponibles",
+                "on-click-action": {
+                  "name": "complete",
+                  "payload": {
+                    "nombre_apellido": "${form.nombre_apellido}",
+                    "edad": "${form.edad}",
+                    "email": "${form.email}",
+                    "dni": "${form.dni}",
+                    "zona": "${form.zona}",
+                    "tipo_afiliacion": "${form.tipo_afiliacion}",
+                    "sueldo_bruto": "${form.sueldo_bruto}",
+                    "categoria_monotributo": "${form.categoria_monotributo}",
+                    "cantidad_total": "${form.cantidad_total}",
+                    "edad_integrante_2": "${form.edad_integrante_2}",
+                    "vinculo_persona_2": "${form.vinculo_persona_2}",
+                    "edad_integrante_3": "${form.edad_integrante_3}",
+                    "vinculo_persona_3": "${form.vinculo_persona_3}",
+                    "edad_integrante_4": "${form.edad_integrante_4}",
+                    "vinculo_persona_4": "${form.vinculo_persona_4}"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

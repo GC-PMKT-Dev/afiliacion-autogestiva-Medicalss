@@ -1,0 +1,21 @@
+{
+  "watch": ["."],
+  "ext": "js,cjs,mjs,json",
+  "ignore": [
+    "node_modules/**",
+    "uploads/**",
+    "logs/**",
+    "cache/**",
+    "config/blacklist.json",
+    "config/google-credentials.json",
+    "scripts/**",
+    "migrations/**",
+    "docs/**",
+    "**/*.test.js",
+    "**/*.spec.js"
+  ],
+  "legacyWatch": true,
+  "delay": "800",
+  "signal": "SIGTERM",
+  "verbose": true
+}

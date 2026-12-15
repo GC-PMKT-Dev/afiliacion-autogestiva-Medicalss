@@ -1,0 +1,121 @@
+{
+  "version": "7.0",
+  "screens": [
+    {
+      "id": "DATOS_TITULAR",
+      "title": "Cotizá tu cobertura",
+      "terminal": true,
+      "success": true,
+      "data": {},
+      "layout": {
+        "type": "SingleColumnLayout",
+        "children": [
+          { "type": "TextHeading", "text": "Tus datos" },
+          { "type": "TextBody", "text": "Con esto armamos tu cotización de Medical's. Es 100% online." },
+          {
+            "type": "Form",
+            "name": "form",
+            "children": [
+              {
+                "type": "TextInput",
+                "name": "nombre_apellido",
+                "label": "Nombre y apellido",
+                "input-type": "text",
+                "required": true
+              },
+              {
+                "type": "TextInput",
+                "name": "edad",
+                "label": "Edad del titular",
+                "input-type": "number",
+                "required": true
+              },
+              {
+                "type": "TextInput",
+                "name": "email",
+                "label": "E-mail",
+                "input-type": "email",
+                "required": true
+              },
+              {
+                "type": "TextInput",
+                "name": "dni",
+                "label": "DNI (sin puntos)",
+                "input-type": "number",
+                "required": true
+              },
+              {
+                "type": "RadioButtonsGroup",
+                "name": "zona",
+                "label": "¿Dónde vivís?",
+                "required": true,
+                "data-source": [
+                  { "id": "CABA", "title": "CABA (Ciudad de Buenos Aires)" },
+                  { "id": "AMBA", "title": "AMBA / GBA (Gran Buenos Aires)" },
+                  { "id": "OTRA", "title": "Otra provincia" }
+                ]
+              },
+              {
+                "type": "RadioButtonsGroup",
+                "name": "tipo_afiliacion",
+                "label": "¿Cómo te vas a afiliar?",
+                "required": true,
+                "data-source": [
+                  { "id": "particular", "title": "Particular / Autónomo" },
+                  { "id": "recibo_sueldo", "title": "En relación de dependencia" },
+                  { "id": "monotributo", "title": "Monotributista" }
+                ]
+              },
+              {
+                "type": "TextInput",
+                "name": "sueldo_bruto",
+                "label": "Sueldo bruto mensual ($)",
+                "input-type": "number",
+                "helper-text": "Lo usamos para calcular el aporte de obra social.",
+                "visible": "${form.tipo_afiliacion == 'recibo_sueldo'}"
+              },
+              {
+                "type": "Dropdown",
+                "name": "categoria_monotributo",
+                "label": "Categoría de monotributo",
+                "visible": "${form.tipo_afiliacion == 'monotributo'}",
+                "data-source": [
+                  { "id": "A", "title": "Categoría A" },
+                  { "id": "B", "title": "Categoría B" },
+                  { "id": "C", "title": "Categoría C" },
+                  { "id": "D", "title": "Categoría D" },
+                  { "id": "E", "title": "Categoría E" },
+                  { "id": "F", "title": "Categoría F" },
+                  { "id": "G", "title": "Categoría G" },
+                  { "id": "H", "title": "Categoría H" },
+                  { "id": "I", "title": "Categoría I" },
+                  { "id": "J", "title": "Categoría J" },
+                  { "id": "K", "title": "Categoría K" },
+                  { "id": "A exento", "title": "Categoría A (exento)" },
+                  { "id": "B exento", "title": "Categoría B (exento)" }
+                ]
+              },
+              {
+                "type": "Footer",
+                "label": "Ver planes disponibles",
+                "on-click-action": {
+                  "name": "complete",
+                  "payload": {
+                    "nombre_apellido": "${form.nombre_apellido}",
+                    "edad": "${form.edad}",
+                    "email": "${form.email}",
+                    "dni": "${form.dni}",
+                    "zona": "${form.zona}",
+                    "tipo_afiliacion": "${form.tipo_afiliacion}",
+                    "sueldo_bruto": "${form.sueldo_bruto}",
+                    "categoria_monotributo": "${form.categoria_monotributo}"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
