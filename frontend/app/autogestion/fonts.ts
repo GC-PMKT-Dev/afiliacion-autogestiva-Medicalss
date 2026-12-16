@@ -1,6 +1,6 @@
 import localFont from 'next/font/local'
 
-// Poppins auto-hospedada (subset latin), calcada del sitio de marca de Medical's
+// Poppins auto-hospedada (subset latin), tomada originalmente del sitio de Medical's
 // (public/lp/assets/css/medicals.css). Se usa SOLO en el funnel de
 // autogestión: evita el round-trip a fonts.googleapis.com y mantiene la
 // identidad de marca sin tocar la tipografía Inter de las pantallas de staff.

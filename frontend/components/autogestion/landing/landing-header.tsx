@@ -47,13 +47,13 @@ export function LandingHeader() {
       }`}
     >
       <div className="mx-auto flex h-[68px] max-w-[1152px] items-center justify-between gap-4 px-5">
-        <Link href="#hero" aria-label="Medical's — Medicina para todos. Volver al inicio">
+        <Link href="#hero" aria-label="Cober — Medicina Privada. Volver al inicio">
           <Image
-            src={publicAsset('/logo-medicals.webp')}
-            alt="Medical's — Medicina para todos"
-            width={456}
-            height={102}
-            className="h-[22px] w-auto"
+            src={publicAsset('/logo-cober-horizontal.png')}
+            alt="Cober — Medicina Privada"
+            width={673}
+            height={305}
+            className="h-[34px] w-auto"
             priority
             draggable={false}
           />

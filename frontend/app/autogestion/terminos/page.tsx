@@ -162,7 +162,7 @@ function TerminosContent() {
         <div className="min-w-0">
           <h1 className="text-2xl font-extrabold tracking-[-0.02em] text-heading">{terminos.titulo}</h1>
           <p className="mt-1 max-w-2xl text-sm text-body">
-            Son las condiciones que aceptás al enviar tu solicitud de afiliación a Medical&apos;s. Leelas con atención
+            Son las condiciones que aceptás al enviar tu solicitud de afiliación a Cober. Leelas con atención
             antes de confirmar.
           </p>
           <p className="mt-1 text-xs text-brand-muted">Versión {terminos.version}</p>

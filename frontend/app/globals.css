@@ -8,33 +8,33 @@
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
-  /* Medical's — identidad de marca. Solo se usa en el funnel de autogestión
-     (app/autogestion/**, components/autogestion/**). Extraído 1:1 de
-     public/lp/assets/css/medicals.css. No interviene en el tema
+  /* Cober — identidad de marca (azul marino #002850 y turquesa #00c0b0 del logo
+     public/logo-cober.png). Solo se usa en el funnel de autogestión
+     (app/autogestion/**, components/autogestion/**). No interviene en el tema
      shadcn (--primary, etc.) de las pantallas de staff. */
   --font-poppins: var(--font-poppins-local), 'Poppins', system-ui, -apple-system,
     'Segoe UI', Roboto, sans-serif;
 
-  --color-brand: #ce4a88;
-  --color-brand-dark: #8e2458;
-  --color-brand-cta: #c4407e;
-  --color-brand-text: #be3a76;
-  --color-brand-soft: #fdeef6;
-  --color-brand-soft-2: #f5e4f0;
-  --color-brand-border: #f5cfe2;
+  --color-brand: #002850;
+  --color-brand-dark: #001a36;
+  --color-brand-cta: #003b73;
+  --color-brand-text: #003366;
+  --color-brand-soft: #e6f7f5;
+  --color-brand-soft-2: #d5f1ee;
+  --color-brand-border: #a8e3dc;
   --color-heading: #404040;
-  --color-ink: #1c1520;
-  --color-ink-2: #3e3040;
-  --color-body: #574a52;
-  --color-brand-muted: #7a6470;
-  --color-surface-1: #f8f0f5;
-  --color-surface-2: #fdf8fb;
-  --color-line: #ede0ea;
-  --color-line-soft: #f5eaf2;
+  --color-ink: #0f1b2a;
+  --color-ink-2: #2b3a4d;
+  --color-body: #485566;
+  --color-brand-muted: #637083;
+  --color-surface-1: #f2f8fa;
+  --color-surface-2: #f8fbfc;
+  --color-line: #dde7ee;
+  --color-line-soft: #ecf2f6;
   --color-footer: #0d1117;
-  --color-plan-1: #949494;
-  --color-plan-2: #99a7ce;
-  --color-plan-3: #233253;
+  --color-plan-1: #00a99a;
+  --color-plan-2: #002850;
+  --color-plan-3: #d98400;
   --color-plan-4: #333333;
 
   --radius-brand: 8px;
@@ -231,7 +231,7 @@
 
   /* Raíz del funnel de autogestión: fija tipografía Poppins, color de texto y
      fondo de marca, y un anillo de foco consistente. Solo aplica dentro de
-     app/autogestion (ver app/autogestion/layout.tsx). Medical's es solo modo
+     app/autogestion (ver app/autogestion/layout.tsx). El funnel es solo modo
      claro: el funnel ya no emite la clase .dark. */
   .autogestion-root {
     font-family: var(--font-poppins);
@@ -335,16 +335,16 @@ body > .pac-container .pac-icon {
 }
 
 /* Toasts (sonner, richColors) en el funnel de autogestión: éxito e info con los
-   colores de Medical's en vez del verde/azul por defecto. El Toaster es global
+   colores de la marca en vez del verde/azul por defecto. El Toaster es global
    (app/layout.tsx) y se renderiza fuera de .autogestion-root, así que se acota
    con :has(); staff no se ve afectado. Advertencias y errores mantienen su color.
    Fuera de @layer y con más especificidad que [data-sonner-toaster][data-sonner-theme]. */
 body:has(.autogestion-root) [data-sonner-toaster] {
-  --success-bg: var(--color-brand-soft, #fdeef6);
-  --success-border: var(--color-brand-border, #f5cfe2);
-  --success-text: var(--color-brand-text, #be3a76);
-  --info-bg: var(--color-surface-2, #fdf8fb);
-  --info-border: var(--color-brand-border, #f5cfe2);
+  --success-bg: var(--color-brand-soft, #e6f7f5);
+  --success-border: var(--color-brand-border, #a8e3dc);
+  --success-text: var(--color-brand-text, #003366);
+  --info-bg: var(--color-surface-2, #f8fbfc);
+  --info-border: var(--color-brand-border, #a8e3dc);
   --info-text: var(--color-heading, #404040);
 }
 

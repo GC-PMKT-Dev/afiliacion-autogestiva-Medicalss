@@ -273,10 +273,16 @@ if (process.env.FORM_LEAD_ROUTE) {
 // 🧑‍💼 Landing de autogestión (clientes) — alcanzable vía nginx en
 // /afiliaciones-venta-autogestiva/api/clientes/... (rewrite ya existente de /api/)
 app.use('/clientes', clientesRoutes);
-// 🤖 Cober Flow — inicio desde la landing (dispara el template de apertura por WhatsApp)
-const coberFlowRoutes = require('./routes/coberFlow/coberFlowRoutes');
-app.use('/coberflow', coberFlowRoutes);
-app.use('/api/coberflow', coberFlowRoutes);
+// 🤖 Cober Flow — inicio desde la landing (dispara el template de apertura por WhatsApp).
+// Apagado salvo COBER_FLOW_ENABLED=1: sin las rutas, /coberflow responde 404.
+const COBER_FLOW_ENABLED = process.env.COBER_FLOW_ENABLED === '1';
+if (COBER_FLOW_ENABLED) {
+  const coberFlowRoutes = require('./routes/coberFlow/coberFlowRoutes');
+  app.use('/coberflow', coberFlowRoutes);
+  app.use('/api/coberflow', coberFlowRoutes);
+} else {
+  console.log('⏸️ Cober Flow deshabilitado (COBER_FLOW_ENABLED!=1) — rutas /coberflow no montadas');
+}
 app.use('/tipos_afiliacion', tipoAfiliacionRoutes);
 app.use('/localidades', localidadesRoutes);
 app.use('/prospectos', historialRoutes);
@@ -406,7 +412,9 @@ if (process.env.DISABLE_JOBS === '1') {
 }
 
 // 🤖 JOB DE BARRIDO DEL COBER FLOW (venta autogestiva por WhatsApp)
-if (process.env.DISABLE_JOBS === '1') {
+if (!COBER_FLOW_ENABLED) {
+  console.log('⏸️ Cober Flow deshabilitado — job de Cober Flow (sweep) NO iniciado');
+} else if (process.env.DISABLE_JOBS === '1') {
   console.log('⏸️ DISABLE_JOBS=1 — job de Cober Flow (sweep) NO iniciado');
 } else try {
   const CoberFlowSweepJob = require('./jobs/coberFlowSweepJob');

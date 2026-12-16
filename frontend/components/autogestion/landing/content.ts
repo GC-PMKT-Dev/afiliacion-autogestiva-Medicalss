@@ -1,6 +1,9 @@
-// Contenido del landing de autogestión de Medical's. Texto tomado 1:1 de
-// public/lp/afiliacion-online/index.html. El CTA lleva al form de
-// inicio del funnel (app/autogestion/iniciar).
+// Contenido del landing de autogestión de Cober (Cober). Los textos
+// genéricos del funnel se mantienen; los datos propios de la marca que todavía no
+// están (beneficios por plan, cifras, contacto, datos legales) quedan como
+// "[COMPLETAR: …]" visibles. El CTA lleva al form de inicio (app/autogestion/iniciar).
+// Los nombres de PLANES tienen que coincidir con planes.nombre de la base: el
+// cotizador busca la tarjeta por nombre.
 
 export const CTA_HREF = '/autogestion/iniciar'
 
@@ -9,6 +12,12 @@ export const NAV_LINKS = [
   { href: '#como-funciona', label: 'Cómo funciona' },
   { href: '#faq', label: 'Preguntas frecuentes' },
 ]
+
+// [COMPLETAR: beneficio de autogestión de Cober]. Con los descuentos de la
+// base (Promo General 25% + medio de pago hasta 50%) el máximo es 62,5%: confirmar el
+// número a comunicar antes de reemplazar estos textos.
+export const BENEFICIO_OFF = '[COMPLETAR: %] OFF'
+export const BENEFICIO_VIGENCIA = '[COMPLETAR: vigencia de la promoción]'
 
 export const HERO_PROOF = ['100% online', 'Sin llamadas', 'Sin intermediarios']
 
@@ -46,83 +55,42 @@ export const PLANES: {
   features: string[]
 }[] = [
   {
-    id: 'md150',
+    id: 'bm200',
     tier: 1,
-    name: 'MD150',
-    sub: 'Cobertura esencial',
-    features: [
-      'Emergencias y Telemedicina 24hs',
-      '40% OFF en farmacias',
-      '20 sesiones de Psicología',
-      '20 sesiones de Kinesiología',
-      '50% OFF en gimnasios',
-    ],
+    name: 'BM200',
+    sub: '[COMPLETAR: bajada BM200]',
+    features: ['[COMPLETAR: beneficios BM200]'],
   },
   {
-    id: 'md250',
+    id: 'bm400',
     tier: 2,
-    name: 'MD250',
-    sub: 'Cobertura ampliada',
-    flag: 'Más elegido',
-    features: [
-      'Internación con hab. individual',
-      'Asistencia al viajero nacional e internacional',
-      '30 sesiones de Psicología',
-      '30 sesiones de Kinesiología',
-      '1 par de anteojos por año',
-    ],
+    name: 'BM400',
+    sub: '[COMPLETAR: bajada BM400]',
+    features: ['[COMPLETAR: beneficios BM400]'],
   },
   {
-    id: 'md350',
+    id: 'bm500',
     tier: 3,
-    name: 'MD350',
-    sub: 'Cobertura completa',
-    features: [
-      '50% OFF en farmacias',
-      'Asistencia al viajero nacional e internacional',
-      '30 sesiones de Psicología',
-      '30 sesiones de Kinesiología',
-      '1 par de anteojos por año',
-    ],
-  },
-  {
-    id: 'md450',
-    tier: 4,
-    name: 'MD450',
-    sub: 'Cobertura premium',
-    features: [
-      'Médico a domicilio',
-      'Odontología',
-      '40 sesiones de Psicología',
-      '40 sesiones de Kinesiología',
-      'Reintegros',
-    ],
+    name: 'BM500',
+    sub: '[COMPLETAR: bajada BM500]',
+    features: ['[COMPLETAR: beneficios BM500]'],
   },
 ]
 
-export const COMPARATIVA_COLS = ['MD150', 'MD250', 'MD350', 'MD450']
+export const COMPARATIVA_COLS = ['BM200', 'BM400', 'BM500']
 
-/** Plan destacado ("Más elegido"). Fuente única: el flag en PLANES, no un índice. */
+/** Plan destacado ("Más elegido"). Fuente única: el flag en PLANES, no un índice.
+ *  Sin flag (hasta tener el dato de Cober) no se destaca ninguno. */
 export const PLAN_DESTACADO = PLANES.find((p) => p.flag)?.name ?? null
 
-export const COMPARATIVA_ROWS: { label: string; v: [boolean, boolean, boolean, boolean] }[] = [
-  { label: 'Médico de cabecera', v: [true, true, true, true] },
-  { label: 'Emergencias', v: [true, true, true, true] },
-  { label: 'Especialistas básicos', v: [true, true, true, true] },
-  { label: 'Laboratorio', v: [true, true, true, true] },
-  { label: 'Internación en red', v: [false, true, true, true] },
-  { label: 'Maternidad y pediatría', v: [false, true, true, true] },
-  { label: 'Diagnóstico por imagen', v: [false, false, true, true] },
-  { label: 'Salud mental', v: [false, false, true, true] },
-  { label: 'Cobertura odontológica', v: [false, false, false, true] },
-  { label: 'Habitación individual', v: [false, false, false, true] },
-]
+// [COMPLETAR: coberturas por plan de Cober]. Vacío = la comparativa no se muestra.
+export const COMPARATIVA_ROWS: { label: string; v: [boolean, boolean, boolean] }[] = []
 
 export const STATS = [
-  { dt: '35+', dd: 'años de experiencia' },
-  { dt: '50K+', dd: 'afiliados activos' },
-  { dt: '98%', dd: 'satisfacción' },
-  { dt: '2.000+', dd: 'prestadores' },
+  { dt: '[COMPLETAR]', dd: 'años de experiencia' },
+  { dt: '[COMPLETAR]', dd: 'afiliados activos' },
+  { dt: '[COMPLETAR]', dd: 'satisfacción' },
+  { dt: '[COMPLETAR]', dd: 'prestadores' },
 ]
 
 export type FeatureIcon = 'red' | 'online' | 'atencion' | 'experiencia'
@@ -131,7 +99,7 @@ export const FEATURES: { icon: FeatureIcon; title: string; body: string }[] = [
   {
     icon: 'red',
     title: 'Amplia red de salud',
-    body: 'Accedé a más de 2.000 prestadores: profesionales, clínicas, hospitales y centros de salud.',
+    body: 'Accedé a [COMPLETAR: cantidad] prestadores: profesionales, clínicas, hospitales y centros de salud.',
   },
   {
     icon: 'online',
@@ -145,34 +113,13 @@ export const FEATURES: { icon: FeatureIcon; title: string; body: string }[] = [
   },
   {
     icon: 'experiencia',
-    title: '+35 años de experiencia',
+    title: '[COMPLETAR: años] de experiencia',
     body: 'Trayectoria y respaldo en salud para que cuentes con lo mejor cuando lo necesitás.',
   },
 ]
 
-export const TESTIMONIOS = [
-  {
-    initials: 'VR',
-    quote:
-      '“Pude comparar las opciones y completar todo desde casa. Fue mucho más simple de lo que esperaba.”',
-    who: 'Valentina R., 31',
-    ctx: 'Afiliación online',
-  },
-  {
-    initials: 'MS',
-    quote:
-      '“Me gustó que pude hacer todo a mi ritmo, sin que nadie me llame ni me presione. Lo hice en unos pocos minutos.”',
-    who: 'Mateo S., 27',
-    ctx: 'Afiliación online',
-  },
-  {
-    initials: 'LF',
-    quote:
-      '“Elegí el plan que me convenía, hice la declaración y el pago sin salir del sillón. Muy sencillo.”',
-    who: 'Lucía F., 34',
-    ctx: 'Afiliación online',
-  },
-]
+// [COMPLETAR: testimonios reales de afiliados de Cober]. Vacío = la sección no se muestra.
+export const TESTIMONIOS: { initials: string; quote: string; who: string; ctx: string }[] = []
 
 export const FAQ = [
   {
@@ -218,11 +165,11 @@ export const FAQ = [
 ]
 
 export const FOOTER = {
-  copy: '© MEDICALS 2026 – Todos los derechos reservados – Marcelo T. De Alvear 2225 C1122AAI, Ciudad Autónoma de Buenos Aires',
-  tel: '+541143739999',
-  telLabel: '(011) 4373‑9999',
-  email: 'info@medicals.ar',
-  fine: "RAZÓN SOCIAL: MEDICAL'S ORGANIZATION DE PRESTACIONES MÉDICAS PRIVADAS SOCIEDAD ANÓNIMA | RNEMP N° 1-11186 | CUIT 33578615399",
+  copy: '© COBER 2026 – Todos los derechos reservados – [COMPLETAR: domicilio]',
+  tel: '',
+  telLabel: '[COMPLETAR: teléfono]',
+  email: '[COMPLETAR: email]',
+  fine: 'RAZÓN SOCIAL: [COMPLETAR] | RNEMP N° [COMPLETAR] | CUIT [COMPLETAR]',
 }
 
 // Clases de plan por tier (literales para que Tailwind las genere en el build).

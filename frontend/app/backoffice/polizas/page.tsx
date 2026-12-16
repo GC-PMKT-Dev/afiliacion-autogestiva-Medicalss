@@ -358,7 +358,7 @@ export default function PolizasBackOfficePage() {
         fileName: `poliza_${enviarFirmaTarget.id}.pdf`,
         signerName: valores.signerName,
         signerEmail: valores.signerEmail,
-        emailSubject: "Firma de Póliza - Medical's",
+        emailSubject: 'Firma de Póliza - Cober360',
         emailMessage: valores.emailMessage || undefined,
         requireBiometric: valores.requireBiometric,
         polizaId: enviarFirmaTarget.id,

@@ -13,7 +13,7 @@ function getImageBase64() {
   }
   
   try {
-    const imagePath = path.join(__dirname, '../../utils/img/medicals.png');
+    const imagePath = path.join(__dirname, '../../utils/img/logocoberpyme.png');
     const imageData = fs.readFileSync(imagePath);
     imageBase64Cache = `data:image/png;base64,${imageData.toString('base64')}`;
     console.log('🖼️ Imagen logo cargada en cache (tamaño:', imageData.length, 'bytes)');
@@ -1129,7 +1129,7 @@ const PolizaPDFController = {
           <!--  HEADER CORPORATIVO -->
           <div class="header-corporativo">
           <div class="logo-empresa">
-    <img src="${logoBase64}" alt="medicals" style="width: 120px; height: auto; display: block;" />
+    <img src="${logoBase64}" alt="Cober" style="width: 120px; height: auto; display: block;" />
 </div>
               <div class="info-poliza">
                   <div class="numero-poliza">Póliza N° ${poliza.numero_poliza_oficial || poliza.numero_poliza || 'Temporal'}</div>
@@ -1644,7 +1644,7 @@ ${integrantes.length > 0 ? `
               <!-- HEADER CORPORATIVO IGUAL A HOJA 1 -->
               <div class="header-corporativo">
                  <div class="logo-empresa">
-    <img src="${logoBase64}" alt="medicals" style="width: 120px; height: auto; display: block;" />
+    <img src="${logoBase64}" alt="Cober" style="width: 120px; height: auto; display: block;" />
 </div>
                   <div class="info-poliza">
                       <div class="numero-poliza">Condiciones Generales de Afiliación</div>
@@ -1714,7 +1714,7 @@ ${integrantes.length > 0 ? `
               <!-- HEADER CORPORATIVO IGUAL A HOJA 1 -->
               <div class="header-corporativo">
                  <div class="logo-empresa">
-    <img src="${logoBase64}" alt="medicals" style="width: 120px; height: auto; display: block;" />
+    <img src="${logoBase64}" alt="Cober" style="width: 120px; height: auto; display: block;" />
 </div>
                   <div class="info-poliza">
                       <div class="numero-poliza">Declaración Jurada de Salud</div>
@@ -1923,7 +1923,7 @@ ${integrantes.length > 0 ? `
               <!-- HEADER CORPORATIVO CONSISTENTE -->
               <div class="header-corporativo">
                 <div class="logo-empresa">
-                  <img src="${logoBase64}" alt="medicals" style="width: 120px; height: auto; display: block;" />
+                  <img src="${logoBase64}" alt="Cober" style="width: 120px; height: auto; display: block;" />
                 </div>
                 <div class="info-poliza">
                   <div class="numero-poliza">Póliza N° ${poliza.numero_poliza_oficial || poliza.numero_poliza || 'Temporal'}</div>
@@ -2139,7 +2139,7 @@ ${integrantes.length > 0 ? `
             <!-- HEADER CORPORATIVO -->
             <div class="header-corporativo">
                 <div class="logo-empresa">
-                    <img src="${logoBase64}" alt="medicals" style="width: 120px; height: auto; display: block;" />
+                    <img src="${logoBase64}" alt="Cober" style="width: 120px; height: auto; display: block;" />
                 </div>
                 <div class="info-poliza">
                     <div class="numero-poliza">Declaración Jurada Final</div>

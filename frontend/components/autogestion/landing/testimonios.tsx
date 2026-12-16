@@ -4,6 +4,8 @@ import { Reveal } from './reveal'
 import { container, section, h2, eyebrow } from './styles'
 
 export function Testimonios() {
+  // Sin testimonios reales cargados en content.ts, la sección no se muestra.
+  if (TESTIMONIOS.length === 0) return null
   return (
     <section className={`bg-surface-1 ${section}`} aria-labelledby="quotes-title">
       <div className={container}>

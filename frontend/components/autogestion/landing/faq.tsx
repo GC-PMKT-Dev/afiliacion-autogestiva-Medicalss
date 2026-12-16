@@ -23,7 +23,7 @@ export function Faq() {
                   aria-hidden="true"
                 >
                   <svg width="11" height="11" viewBox="0 0 11 11" fill="none">
-                    <path d="M5.5 1.5v8M1.5 5.5h8" stroke="#CE4A88" strokeWidth="1.5" strokeLinecap="round" />
+                    <path d="M5.5 1.5v8M1.5 5.5h8" stroke="#002850" strokeWidth="1.5" strokeLinecap="round" />
                   </svg>
                 </span>
               </summary>

@@ -1,7 +1,7 @@
 'use client'
 
 // Shell visual del funnel de autogestión (verificar / cotizador / póliza y el
-// form de inicio). Identidad de marca Medical's: paleta rosa/magenta, tipografía
+// form de inicio). Identidad de marca Cober: paleta azul marino/turquesa, tipografía
 // Poppins (heredada de .autogestion-root), radios de 8/16px, solo modo claro.
 // Tokens definidos en app/globals.css (@theme: --color-brand*, --radius-brand*).
 // El landing de marketing (app/autogestion/page.tsx) NO usa este shell: tiene su
@@ -40,28 +40,30 @@ export function AutogestionShell({
     <div className="min-h-screen overflow-x-clip bg-surface-1 text-body selection:bg-brand-soft">
       <header data-mapa="encabezado" className="sticky top-0 z-50 border-b border-line bg-white/90 backdrop-blur-md">
         <div className="mx-auto flex h-[68px] max-w-[1152px] items-center justify-between px-6">
-          <Link href="/autogestion" aria-label="Medical's — volver al inicio">
+          <Link href="/autogestion" aria-label="Cober — volver al inicio">
             <Image
-              src={publicAsset('/logo-medicals.webp')}
-              alt="Medical's — Medicina para todos"
-              width={456}
-              height={102}
-              className="h-[22px] w-auto"
+              src={publicAsset('/logo-cober-horizontal.png')}
+              alt="Cober — Medicina Privada"
+              width={673}
+              height={305}
+              className="h-[34px] w-auto"
               priority
             />
           </Link>
           <div className="flex items-center gap-7">
-            <p className="hidden text-[13px] text-body md:block">
-              ¿Necesitás ayuda?{' '}
-              <a
-                href={WHATSAPP_AYUDA_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-semibold text-brand-cta hover:underline"
-              >
-                Hablanos por WhatsApp
-              </a>
-            </p>
+            {WHATSAPP_AYUDA_URL && (
+              <p className="hidden text-[13px] text-body md:block">
+                ¿Necesitás ayuda?{' '}
+                <a
+                  href={WHATSAPP_AYUDA_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-brand-cta hover:underline"
+                >
+                  Hablanos por WhatsApp
+                </a>
+              </p>
+            )}
             <span className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-muted">
               Autogestión
             </span>
@@ -247,7 +249,7 @@ export function PrimaryButton({
 }: React.ButtonHTMLAttributes<HTMLButtonElement>) {
   return (
     <button
-      className={`flex w-full items-center justify-center gap-1.5 rounded-brand bg-brand-cta py-4 text-sm font-bold uppercase tracking-[0.04em] text-white shadow-[0_4px_14px_rgba(196,64,126,0.22)] transition-all hover:-translate-y-px hover:bg-brand hover:shadow-[0_8px_22px_rgba(196,64,126,0.3)] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0 disabled:hover:bg-brand-cta disabled:hover:shadow-[0_4px_14px_rgba(196,64,126,0.22)] ${className}`}
+      className={`flex w-full items-center justify-center gap-1.5 rounded-brand bg-brand-cta py-4 text-sm font-bold uppercase tracking-[0.04em] text-white shadow-[0_4px_14px_rgba(0,40,80,0.22)] transition-all hover:-translate-y-px hover:bg-brand hover:shadow-[0_8px_22px_rgba(0,40,80,0.3)] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0 disabled:hover:bg-brand-cta disabled:hover:shadow-[0_4px_14px_rgba(0,40,80,0.22)] ${className}`}
       {...rest}
     >
       {children}

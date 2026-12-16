@@ -4,7 +4,7 @@ import { Hero } from '@/components/autogestion/landing/hero'
 import { ComoFunciona } from '@/components/autogestion/landing/como-funciona'
 import { Planes } from '@/components/autogestion/landing/planes'
 import { CtaBand } from '@/components/autogestion/landing/cta-band'
-import { SobreMedicals } from '@/components/autogestion/landing/sobre-medicals'
+import { SobreCober } from '@/components/autogestion/landing/sobre-cober'
 import { BenefitBand } from '@/components/autogestion/landing/benefit-band'
 import { Testimonios } from '@/components/autogestion/landing/testimonios'
 import { Faq } from '@/components/autogestion/landing/faq'
@@ -16,74 +16,55 @@ const SITE = (
   process.env.NEXT_PUBLIC_SITE_URL ?? 'https://360.cober.online/afiliaciones-venta-autogestiva'
 ).replace(/\/$/, '')
 const PAGE_URL = `${SITE}/autogestion`
-const OG_IMAGE = `${SITE}/img/social/og-medicals.jpg`
-const LOGO_URL = `${SITE}/logo-medicals.webp`
+// [COMPLETAR: imagen social de Cober 1200x630]. Mientras tanto, el logo.
+const OG_IMAGE = `${SITE}/logo-cober-horizontal.png`
+const LOGO_URL = `${SITE}/logo-cober-horizontal.png`
+const ORG_ID = `${SITE}/#organization`
 
 export const metadata: Metadata = {
-  title: "Afiliate online a Medical's — hasta 50% OFF",
+  title: 'Afiliate online a Cober',
   description:
-    "Afiliate a la prepaga Medical's 100% online, a tu ritmo y sin intermediarios. Cotizá, elegí entre los planes MD150, MD250, MD350 y MD450 y obtené hasta 50% OFF por autogestión.",
+    'Afiliate a la prepaga Cober 100% online, a tu ritmo y sin intermediarios. Cotizá y elegí entre los planes BM200, BM400 y BM500.',
   alternates: { canonical: PAGE_URL },
   openGraph: {
     type: 'website',
-    siteName: "Medical's",
+    siteName: 'Cober',
     locale: 'es_AR',
     url: PAGE_URL,
-    title: "Afiliate online a Medical's — hasta 50% OFF",
-    description:
-      'Afiliación 100% online y autogestionada. Cotizá, elegí tu plan y obtené hasta 50% OFF por este canal.',
-    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: "Medical's — Medicina para todos" }],
+    title: 'Afiliate online a Cober',
+    description: 'Afiliación 100% online y autogestionada. Cotizá y elegí tu plan.',
+    images: [{ url: OG_IMAGE, alt: 'Cober — Medicina Privada' }],
   },
   twitter: {
-    card: 'summary_large_image',
-    title: "Afiliate online a Medical's — hasta 50% OFF",
+    card: 'summary',
+    title: 'Afiliate online a Cober',
     description: 'Afiliación 100% online y autogestionada, sin llamadas ni intermediarios.',
     images: [OG_IMAGE],
   },
 }
 
+// [COMPLETAR: razón social, CUIT, domicilio y contacto de Cober para
+// legalName / taxID / address / contactPoint]. Solo se publica lo confirmado.
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
     {
       '@type': 'Organization',
-      '@id': 'https://medicals.ar/#organization',
-      name: "Medical's",
-      legalName: "Medical's Organization de Prestaciones Médicas Privadas Sociedad Anónima",
-      alternateName: "Medical's — Medicina para todos",
-      url: 'https://medicals.ar/',
+      '@id': ORG_ID,
+      name: 'Cober',
+      alternateName: 'Cober — Medicina Privada',
       logo: LOGO_URL,
-      image: OG_IMAGE,
-      taxID: '33578615399',
-      foundingDate: '1990',
-      slogan: 'Medicina para todos',
-      address: {
-        '@type': 'PostalAddress',
-        streetAddress: 'Marcelo T. de Alvear 2225',
-        addressLocality: 'Ciudad Autónoma de Buenos Aires',
-        postalCode: 'C1122AAI',
-        addressCountry: 'AR',
-      },
-      contactPoint: [
-        {
-          '@type': 'ContactPoint',
-          contactType: 'sales',
-          telephone: '+54-11-4373-9999',
-          email: 'info@medicals.ar',
-          areaServed: 'AR',
-          availableLanguage: ['es-AR'],
-        },
-      ],
+      slogan: 'Medicina Privada',
     },
     {
       '@type': 'WebPage',
       '@id': `${PAGE_URL}#webpage`,
       url: PAGE_URL,
-      name: "Afiliate online a Medical's — hasta 50% OFF",
+      name: 'Afiliate online a Cober',
       description:
-        "Afiliación 100% online y autogestionada a la prepaga Medical's, sin llamadas ni intermediarios.",
+        'Afiliación 100% online y autogestionada a la prepaga Cober, sin llamadas ni intermediarios.',
       inLanguage: 'es-AR',
-      about: { '@id': 'https://medicals.ar/#organization' },
+      about: { '@id': ORG_ID },
       primaryImageOfPage: OG_IMAGE,
       potentialAction: {
         '@type': 'RegisterAction',
@@ -101,8 +82,8 @@ const jsonLd = {
     {
       '@type': 'Service',
       serviceType: 'Medicina prepaga',
-      name: "Planes de salud Medical's",
-      provider: { '@id': 'https://medicals.ar/#organization' },
+      name: 'Planes de salud Cober',
+      provider: { '@id': ORG_ID },
       areaServed: { '@type': 'Country', name: 'Argentina' },
       audience: { '@type': 'Audience', audienceType: 'Personas y grupos familiares' },
       hasOfferCatalog: {
@@ -147,7 +128,7 @@ export default function AutogestionLandingPage() {
         <ComoFunciona />
         <Planes />
         <CtaBand />
-        <SobreMedicals />
+        <SobreCober />
         <BenefitBand />
         <Testimonios />
         <Faq />

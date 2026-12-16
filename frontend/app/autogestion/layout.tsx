@@ -6,10 +6,10 @@ import { RouteTracker } from '@/components/autogestion/route-tracker'
 import { FieldTracker } from '@/components/autogestion/field-tracker'
 import { BASE_PATH } from '@/lib/config'
 
-// Google Tag Manager de Medical's (Ads). La landing estática (public/lp) lo
-// carga en su propio <head>; acá lo cubrimos para el resto del funnel.
-// NEXT_PUBLIC_GTM_ID vacío (testing) = sin GTM.
-const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID ?? 'GTM-MPSZFQBV'
+// Google Tag Manager de Cober. Solo se carga con NEXT_PUBLIC_GTM_ID: el ID que venía por
+// defecto era el de Medical's y mandaba el tráfico a su cuenta.
+// NEXT_PUBLIC_GTM_ID vacío o ausente = sin GTM.
+const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID ?? ''
 
 // Microsoft Clarity (mapas de calor, grabaciones). Sólo en el funnel: ni /admin
 // ni /backoffice lo cargan. Vacío = sin Clarity. El loader es una ruta propia
@@ -26,21 +26,21 @@ const SITE_URL =
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Autogestión — Medical's",
-    template: "%s · Medical's",
+    default: 'Autogestión — Cober',
+    template: '%s · Cober',
   },
   description:
-    "Afiliate a la prepaga Medical's 100% online, a tu ritmo y sin intermediarios.",
-  authors: [{ name: "Medical's Organization de Prestaciones Médicas Privadas S.A." }],
+    'Afiliate a la prepaga Cober 100% online, a tu ritmo y sin intermediarios.',
+  authors: [{ name: 'Cober' }],
 }
 
 export const viewport: Viewport = {
   colorScheme: 'light',
-  themeColor: '#ce4a88',
+  themeColor: '#002850',
 }
 
 // El funnel de autogestión vive aislado del resto de la app: tipografía Poppins,
-// tokens de marca Medical's y solo modo claro (ver .autogestion-root en
+// tokens de marca Cober y solo modo claro (ver .autogestion-root en
 // app/globals.css). Sin ThemeProvider — el toggle claro/oscuro se eliminó.
 export default function AutogestionLayout({
   children,

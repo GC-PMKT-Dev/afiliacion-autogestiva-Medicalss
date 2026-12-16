@@ -8,11 +8,11 @@ export function LandingFooter() {
       <div className="mx-auto max-w-[960px]">
         <p className="mb-7 flex justify-center">
           <Image
-            src={publicAsset('/logo-medicals.webp')}
-            alt="Medical's — Medicina para todos"
-            width={456}
-            height={102}
-            className="h-[22px] w-auto [filter:brightness(0)_invert(1)]"
+            src={publicAsset('/logo-cober-white.svg')}
+            alt="Cober — Medicina Privada"
+            width={142}
+            height={64}
+            className="h-[34px] w-auto"
             draggable={false}
           />
         </p>

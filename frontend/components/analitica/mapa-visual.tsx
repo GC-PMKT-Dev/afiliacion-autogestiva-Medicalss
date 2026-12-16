@@ -95,7 +95,7 @@ const BLOQUES: Record<string, string> = {
   planes: 'Planes',
   faq: 'Preguntas frecuentes',
   'banda-cta': 'Banda «Todo listo para empezar»',
-  'sobre-medicals': "Sobre Medical's",
+  'sobre-medicals': 'Sobre la marca',
   beneficio: 'Beneficio extra',
   testimonios: 'Testimonios',
 }

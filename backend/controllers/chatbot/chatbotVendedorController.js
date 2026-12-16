@@ -29,7 +29,7 @@ const procesarMensajeVendedor = async (req, res) => {
     
     // Sistema de prompts especializado para vendedores
     const systemPrompt = `
-      Eres un asistente virtual especializado para vendedores de planes de salud medicals.
+      Eres un asistente virtual especializado para vendedores de planes de salud Cober.
       Tu función es ayudar a los vendedores con información sobre:
       
       📋 CAPACIDADES:

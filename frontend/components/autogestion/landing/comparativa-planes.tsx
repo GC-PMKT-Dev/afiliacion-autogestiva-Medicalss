@@ -13,6 +13,8 @@ export function ComparativaPlanes({
   className?: string
   summary?: string
 }) {
+  // Sin coberturas cargadas en content.ts no hay nada que comparar.
+  if (COMPARATIVA_ROWS.length === 0) return null
   return (
     <details className={`group text-center ${className}`}>
       <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 py-1 text-sm font-medium text-brand-text underline underline-offset-[3px] [&::-webkit-details-marker]:hidden">
@@ -22,7 +24,7 @@ export function ComparativaPlanes({
       <div className="mt-5 overflow-x-auto rounded-brand-lg border-[1.5px] border-line text-left">
         <table className="w-full min-w-[480px] border-collapse text-[13px]">
           <caption className="sr-only">
-            Comparación de coberturas incluidas en cada plan de Medical&apos;s
+            Comparación de coberturas incluidas en cada plan de Cober
           </caption>
           <thead>
             <tr className="border-b border-line bg-surface-2">

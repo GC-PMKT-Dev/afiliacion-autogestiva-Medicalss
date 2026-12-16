@@ -351,7 +351,7 @@ const enableUser = async (req, res) => {
         // Enviar correo de confirmación (opcional)
         try {
             await emailService.sendConfirmationEmail(user.email, {
-                subject: 'Cuenta Habilitada - Medicals',
+                subject: 'Cuenta Habilitada - Cober',
                 message: `Hola ${user.first_name}, tu cuenta ha sido habilitada exitosamente.`
             });
             console.log(`📧 Email de confirmación enviado a: ${user.email}`);

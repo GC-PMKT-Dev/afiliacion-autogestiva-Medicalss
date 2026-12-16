@@ -377,7 +377,7 @@ const accesoDirecto = async (req, res) => {
     const datos = verificarTokenAcceso(token);
     if (!datos) {
       return res.status(400).json({
-        message: 'El enlace no es válido o venció. Escribí "QUIERO MEDICALS" para pedir uno nuevo.',
+        message: 'El enlace no es válido o venció. Ingresá con tu teléfono para recibir un código nuevo.',
         code: 'ACCESO_TOKEN_INVALIDO',
       });
     }

@@ -792,7 +792,7 @@ const enviarPrimerContactoWhatsApp = async (req, res) => {
              VALUES (?, ?, 'enviado', 'vendedor', 'enviado', ?)`,
             [
                 conversacionId,
-                `👋 Hola ${nombreCompleto}, Te contactamos desde medicals por la consulta que realizaste en nuestra web 🌐. Si querés que un representante oficial se comunique con vos 📞 para brindarte más información ℹ️, respondé "Sí" ✅ a este mensaje.`,
+                `👋 Hola ${nombreCompleto}, Te contactamos desde Cober por la consulta que realizaste en nuestra web 🌐. Si querés que un representante oficial se comunique con vos 📞 para brindarte más información ℹ️, respondé "Sí" ✅ a este mensaje.`,
                 resultadoWhatsApp.message_id
             ]
         );

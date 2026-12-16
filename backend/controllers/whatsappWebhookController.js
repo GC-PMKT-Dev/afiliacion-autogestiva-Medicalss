@@ -147,6 +147,12 @@ const WhatsAppWebhookController = {
       // productivo. Los payloads de botón / lista / WhatsApp Flow llegan sin Body.
       const otpNumber = String(process.env.TWILIO_OTP_WHATSAPP_NUMBER || '').replace(/\D/g, '');
       if (otpNumber && numeroDestino === otpNumber) {
+        // Apagado (COBER_FLOW_ENABLED!=1): se acusa recibo y no se procesa. Tampoco
+        // sigue por la lógica de prospectos: este número nunca es el productivo.
+        if (process.env.COBER_FLOW_ENABLED !== '1') {
+          console.log('⏸️ [CoberFlow] deshabilitado — mensaje entrante ignorado');
+          return res.status(200).send('OK');
+        }
         const coberFlow = require('../services/coberFlow');
         const textoCoberFlow = (
           req.body.ButtonPayload || req.body.ButtonText || req.body.ListId ||

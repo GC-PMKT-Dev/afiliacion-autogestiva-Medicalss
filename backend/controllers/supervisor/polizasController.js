@@ -961,7 +961,7 @@ const PolizasSupervisorController = {
           // Preparar datos del firmante (prospecto)
           const signerName = `${polizaActual.prospecto_nombre || ''} ${polizaActual.prospecto_apellido || ''}`.trim() || 'Cliente';
           // VaFirma requiere email: si no existe, usar alias controlado de fallback
-          const signerEmail = polizaActual.prospecto_email || `firma+poliza${id}@medicals.com`;
+          const signerEmail = polizaActual.prospecto_email || `firma+poliza${id}@cober.online`;
           const whatsapp = normalizePhone(polizaActual.prospecto_telefono);
 
           // Enviar a VaFirma
@@ -971,7 +971,7 @@ const PolizasSupervisorController = {
             signerName,
             signerEmail,
             whatsapp,
-            emailSubject: "Firma de Póliza - Medical's",
+            emailSubject: 'Firma de Póliza - Cober360',
             signaturePageIndex: 0,
             signaturePageX: 50,
             signaturePageY: 50,

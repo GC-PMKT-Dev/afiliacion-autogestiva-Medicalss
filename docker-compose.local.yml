@@ -57,6 +57,11 @@ services:
       dockerfile: Dockerfile.dev
     env_file:
       - frontend/.env.local
+    environment:
+      # Mismo store que usó el build de la imagen: si no, pnpm elige
+      # /app/.pnpm-store (el bind mount), cree que hay que reinstalar todo y
+      # se cuelga esperando un "Proceed? (Y/n)" que nadie puede contestar.
+      npm_config_store_dir: /root/.local/share/pnpm/store/v10
     ports:
       - "127.0.0.1:3000:3000"
     volumes:

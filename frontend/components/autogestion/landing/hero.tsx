@@ -1,15 +1,13 @@
-import Image from 'next/image'
 import Link from 'next/link'
-import { publicAsset } from '@/lib/config'
-import { HERO_PROOF } from './content'
+import { BENEFICIO_OFF, BENEFICIO_VIGENCIA, HERO_PROOF } from './content'
 import { CtaLink } from './cta-link'
 import { btnPrimary, btnLg, btnBlock } from './styles'
 
 function CheckMark() {
   return (
     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" className="shrink-0">
-      <circle cx="8" cy="8" r="7.5" stroke="#CE4A88" strokeWidth="1.3" />
-      <path d="M5 8l2.5 2.5 3.5-3.5" stroke="#CE4A88" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="8" cy="8" r="7.5" stroke="#002850" strokeWidth="1.3" />
+      <path d="M5 8l2.5 2.5 3.5-3.5" stroke="#002850" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   )
 }
@@ -21,15 +19,12 @@ export function Hero() {
       className="relative isolate flex min-h-[100svh] flex-col items-center justify-center overflow-hidden pt-[68px]"
       aria-labelledby="hero-title"
     >
-      <Image
-        src={publicAsset('/img/hero/hero-1200.webp')}
-        alt=""
-        fill
-        priority
-        sizes="100vw"
-        className="-z-20 object-cover object-center"
+      {/* Fondo en colores de Cober (la foto anterior era de Medical's).
+          [COMPLETAR: foto de hero de Cober si la hay] */}
+      <div
+        className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,#d5f1ee_0%,transparent_55%),radial-gradient(ellipse_at_bottom_left,#fff1d6_0%,transparent_50%),linear-gradient(180deg,#f8fbfc_0%,#eef5f8_100%)]"
+        aria-hidden="true"
       />
-      <div className="absolute inset-0 -z-10 bg-white/[0.38]" aria-hidden="true" />
 
       <div className="flex w-full max-w-[740px] flex-col items-center px-6 py-14 pb-[72px] text-center">
         <p className="mb-8 inline-flex items-center gap-2 rounded-full border border-brand-border bg-brand-soft px-[18px] py-[7px]">
@@ -49,11 +44,11 @@ export function Hero() {
 
         <div className="mb-9 max-w-[560px]">
           <p className="text-[clamp(15px,2.2vw,17px)] leading-[1.7] text-body">
-            Afiliate a Medical&apos;s de forma 100% online y obtené
+            Afiliate a Cober de forma 100% online y obtené
           </p>
           <p className="text-[clamp(15px,2.2vw,17px)] leading-[1.7] text-body">
             <strong className="mb-1.5 block text-[clamp(1.375rem,3.5vw,2.25rem)] font-extrabold leading-[1.1] tracking-[-0.02em] text-brand-text">
-              hasta 50% OFF*
+              hasta {BENEFICIO_OFF}*
             </strong>
             en el plan que elijas afiliándote por este canal.
           </p>
@@ -83,7 +78,7 @@ export function Hero() {
             Retomá tu afiliación
           </Link>
         </p>
-        <p className="text-xs text-brand-muted">*Promoción válida por 12 meses.</p>
+        <p className="text-xs text-brand-muted">*{BENEFICIO_VIGENCIA}.</p>
       </div>
     </section>
   )

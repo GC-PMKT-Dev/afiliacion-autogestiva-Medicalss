@@ -16,21 +16,13 @@ const nextConfig = {
   basePath,
   output: 'standalone',
 
-  // PREVISUALIZACIÓN: el landing estático nuevo (public/lp/; docs en
-  // docs/landing-medicals/) se muestra en /autogestion, tapando la landing
-  // Next actual (app/autogestion/page.tsx, que queda intacta). `beforeFiles`
-  // para ganarle a la ruta de filesystem. Los sub-paths (/autogestion/iniciar,
-  // /verificar, /cotizador, /poliza, /estado, /acceso) NO se tocan.
-  // Para volver atrás: borrar este bloque `rewrites`.
+  // /autogestion es la landing Next de Cober (app/autogestion/page.tsx). Se quitó
+  // el rewrite que la tapaba con la landing estática de Medical's (public/lp/).
+  // En el dominio público (sin prefijo) la raíz también muestra esa landing, en
+  // vez de redirigir al login de staff (app/page.tsx).
   async rewrites() {
     return {
-      beforeFiles: [
-        // En el dominio público (sin prefijo) la raíz también es la landing.
-        ...(basePath === '' ? [{ source: '/', destination: '/lp/afiliacion-online/index.html' }] : []),
-        { source: '/autogestion', destination: '/lp/afiliacion-online/index.html' },
-        { source: '/autogestion/', destination: '/lp/afiliacion-online/index.html' },
-        { source: '/autogestion/whatsapp', destination: '/lp/afiliacion-whatsapp/index.html' },
-      ],
+      beforeFiles: basePath === '' ? [{ source: '/', destination: '/autogestion' }] : [],
     }
   },
 }

@@ -27,11 +27,11 @@ export function AuthCard({
           {/* publicAsset: la app se sirve bajo basePath y con images.unoptimized
               next/image no le antepone el prefijo a un src absoluto. */}
           <Image
-            src={publicAsset('/logo-medicals-autogestion-white.png')}
-            alt="Medicals Autogestión"
-            width={813}
-            height={357}
-            className="h-16 w-auto"
+            src={publicAsset('/logo-cober-white.svg')}
+            alt="Cober Autogestión"
+            width={142}
+            height={64}
+            className="h-14 w-auto"
             priority
           />
           <h1 className="text-lg font-semibold">{title}</h1>

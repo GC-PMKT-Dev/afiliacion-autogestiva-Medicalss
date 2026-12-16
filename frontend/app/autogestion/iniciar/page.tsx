@@ -21,6 +21,7 @@ import {
 } from '@/lib/cliente-auth-storage'
 import { sanitizarTelefono, validarTelefono, formatearTelefonoAR } from '@/lib/validacion-cliente'
 import { trackEvent } from '@/lib/analytics'
+import { BENEFICIO_OFF } from '@/components/autogestion/landing/content'
 
 function FieldError({ id, children }: { id?: string; children: React.ReactNode }) {
   return (
@@ -303,7 +304,7 @@ function AutogestionForm() {
             Oferta exclusiva
           </span>
           <h1 data-mapa="titulo" className="text-[32px] font-extrabold leading-[1.08] tracking-[-0.03em] text-ink sm:text-[44px] lg:text-[48px] xl:text-[54px]">
-            Afiliate online y obtené <span className="block text-brand-cta">hasta 45% de ahorro*</span>
+            Afiliate online y obtené <span className="block text-brand-cta">hasta {BENEFICIO_OFF}*</span>
           </h1>
           <p data-mapa="bajada" className="max-w-[560px] text-[15px] leading-relaxed text-body lg:text-[18px]">
             Completá tus datos, elegí tu plan y afiliate 100% online sin trámites presenciales ni esperas. Tu
@@ -530,7 +531,7 @@ function AutogestionForm() {
 
       <footer data-mapa="pie" className="mt-14 flex flex-col gap-2 text-[12px] text-brand-muted lg:flex-row lg:items-center lg:justify-between">
         <p>*Ahorro sujeto a condiciones del plan elegido y al canal de afiliación online.</p>
-        <p>© Medical&apos;s · Medicina para todos</p>
+        <p>© Cober · Medicina Privada</p>
       </footer>
     </AutogestionShell>
   )

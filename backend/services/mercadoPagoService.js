@@ -101,7 +101,7 @@ class MercadoPagoService {
         external_reference: `cotizacion_${cotizacion.id}_prospecto_${prospecto.id}`,
         expires: true,
         expiration_date_to: fechaVencimiento.toISOString(),
-        statement_descriptor: 'MEDICALS',
+        statement_descriptor: 'COBER',
         metadata: {
           cotizacion_id: cotizacion.id,
           prospecto_id: prospecto.id,
@@ -257,7 +257,7 @@ class MercadoPagoService {
    */
   formatearUrlParaCompartir(checkoutUrl, cotizacion, prospecto) {
     const mensaje = `
-🏥 *medicals - Cupón de Pago*
+🏥 *Cober - Cupón de Pago*
 
 Hola ${prospecto.nombre}! 👋
 
@@ -274,7 +274,7 @@ ${checkoutUrl}
 
 ¿Tenés alguna consulta? ¡Escribinos!
 
-_medicals - Tu salud, nuestra prioridad_ 🛡️
+_Cober - Tu salud, nuestra prioridad_ 🛡️
     `.trim();
 
     return {

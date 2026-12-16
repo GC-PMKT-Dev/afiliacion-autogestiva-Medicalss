@@ -568,7 +568,7 @@ class WhatsAppService {
 
       // Variables para la plantilla
       const variables = {
-        vendedor: nombreVendedor || 'tu asesor de medicals'
+        vendedor: nombreVendedor || 'tu asesor de Cober'
       };
 
       console.log('📝 Variables de la plantilla:', variables);

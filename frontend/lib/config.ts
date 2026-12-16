@@ -19,10 +19,13 @@ export const RECAPTCHA_SITE_KEY = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY ?? 
 // del catálogo de /clientes/localidades (ver LocalidadSelect).
 export const GOOGLE_MAPS_API_KEY = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY ?? ''
 
-// WhatsApp de atención de Medical's (el mismo que usa la landing estática de public/lp).
-export const WHATSAPP_AYUDA_URL =
-  'https://wa.me/5491133509461?text=' +
-  encodeURIComponent("Hola, necesito ayuda con mi afiliación online a Medical's.")
+// WhatsApp de atención de Cober (solo dígitos, ej. 5491112345678).
+// [COMPLETAR: número de atención]. Vacío = el link de ayuda no se muestra.
+const WHATSAPP_AYUDA_NUMERO = (process.env.NEXT_PUBLIC_WHATSAPP_AYUDA ?? '').replace(/\D/g, '')
+export const WHATSAPP_AYUDA_URL = WHATSAPP_AYUDA_NUMERO
+  ? `https://wa.me/${WHATSAPP_AYUDA_NUMERO}?text=` +
+    encodeURIComponent('Hola, necesito ayuda con mi afiliación online a Cober.')
+  : ''
 
 export const ENDPOINTS = {
   AUTH: `${API_URL}/auth`,

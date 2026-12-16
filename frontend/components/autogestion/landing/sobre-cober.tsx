@@ -11,7 +11,7 @@ function FeatureGlyph({ name }: { name: FeatureIcon }) {
     viewBox: '0 0 20 20',
     fill: 'none',
     'aria-hidden': true,
-    stroke: '#CE4A88',
+    stroke: '#002850',
     strokeWidth: 1.4,
     strokeLinecap: 'round' as const,
     strokeLinejoin: 'round' as const,
@@ -44,7 +44,7 @@ function FeatureGlyph({ name }: { name: FeatureIcon }) {
   }
 }
 
-export function SobreMedicals() {
+export function SobreCober() {
   return (
     <section className={`bg-surface-2 ${section}`} aria-labelledby="about-title">
       <div className={container}>
@@ -53,7 +53,7 @@ export function SobreMedicals() {
             <figure className="overflow-hidden rounded-brand-xl shadow-[0_12px_48px_rgba(28,21,32,0.11)]">
               <Image
                 src={publicAsset('/img/content/salud-familia-900.webp')}
-                alt="Familia con cobertura de Medical's compartiendo un momento en su casa"
+                alt="Familia compartiendo un momento en su casa"
                 width={900}
                 height={675}
                 className="aspect-[4/3] w-full object-cover"
@@ -77,7 +77,7 @@ export function SobreMedicals() {
 
           <Reveal className="order-1 md:order-2">
             <h2 id="about-title" className={`mb-9 ${h2}`}>
-              Medical&apos;s, <span className="text-brand-text">más cerca tuyo</span>
+              Cober, <span className="text-brand-text">más cerca tuyo</span>
             </h2>
             <ul className="flex flex-col gap-[22px]">
               {FEATURES.map((f) => (

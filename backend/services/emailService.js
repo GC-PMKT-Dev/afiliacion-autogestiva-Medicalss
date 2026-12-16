@@ -529,7 +529,7 @@ class EmailService {
     return `
       <div style="font-family: Arial, Helvetica, sans-serif; max-width: 560px; margin: 0 auto; color: #1c1520;">
         <div style="background-color: #8B2B8B; color: #fff; padding: 22px 24px; text-align: center;">
-          <h1 style="margin: 0; font-size: 20px; letter-spacing: 0.5px;">Medical's</h1>
+          <h1 style="margin: 0; font-size: 20px; letter-spacing: 0.5px;">Cober</h1>
           <p style="margin: 4px 0 0; font-size: 13px; opacity: 0.9;">Afiliación online</p>
         </div>
         <div style="padding: 26px 24px; background-color: #faf7fb;">
@@ -557,7 +557,7 @@ class EmailService {
   /** Código OTP por email (canal alternativo al WhatsApp en /autogestion/iniciar). */
   async enviarCodigoOtp(email, codigo) {
     const mailOptions = {
-      from: `"Medical's" <${process.env.EMAIL_USER}>`,
+      from: `"Cober" <${process.env.EMAIL_USER}>`,
       to: email,
       subject: `Tu código de verificación: ${codigo}`,
       html: this._layoutAutogestion({
@@ -580,7 +580,7 @@ class EmailService {
   /** Confirmación "recibimos tu solicitud #…" con link a la página de estado. */
   async enviarSolicitudAutogestionRecibida(email, { numeroPoliza, urlEstado }) {
     const mailOptions = {
-      from: `"Medical's" <${process.env.EMAIL_USER}>`,
+      from: `"Cober" <${process.env.EMAIL_USER}>`,
       to: email,
       subject: `Recibimos tu solicitud de afiliación ${numeroPoliza}`,
       html: this._layoutAutogestion({
@@ -602,7 +602,7 @@ class EmailService {
   /** Aviso de cambio de estado (o pedido de documentación) al cliente. */
   async enviarCambioEstadoAutogestion(email, { numeroPoliza, estadoLabel, urlEstado, detalle }) {
     const mailOptions = {
-      from: `"Medical's" <${process.env.EMAIL_USER}>`,
+      from: `"Cober" <${process.env.EMAIL_USER}>`,
       to: email,
       subject: `Novedad de tu solicitud ${numeroPoliza}: ${estadoLabel}`,
       html: this._layoutAutogestion({

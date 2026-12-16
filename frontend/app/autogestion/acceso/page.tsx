@@ -24,7 +24,7 @@ function AccesoContent() {
 
     const token = searchParams.get('t')
     if (!token) {
-      setError('El enlace está incompleto. Volvé a escribir "QUIERO MEDICALS" por WhatsApp para pedir uno nuevo.')
+      setError('El enlace está incompleto. Ingresá con tu teléfono para recibir un código nuevo.')
       return
     }
 
@@ -63,7 +63,7 @@ function AccesoContent() {
       } catch (err: any) {
         setError(
           err?.response?.data?.message ??
-            'No pudimos abrir tu afiliación. Volvé a escribir "QUIERO MEDICALS" por WhatsApp para pedir un enlace nuevo.',
+            'No pudimos abrir tu afiliación. Ingresá con tu teléfono para recibir un código nuevo.',
         )
       }
     })()

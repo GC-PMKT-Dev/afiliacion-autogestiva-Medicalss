@@ -57,6 +57,7 @@ frontend/node_modules/
 # Build del frontend nuevo (Next.js)
 frontend/.next/
 frontend/out/
+frontend/next-env.d.ts
 dist/
 build/
 
