@@ -423,6 +423,18 @@ if (!COBER_FLOW_ENABLED) {
   console.error('❌ Error inicializando job de Cober Flow:', error);
 }
 
+// 🛒 JOB DE CARRITO ABANDONADO (autogestión web sin póliza → endpoint externo)
+if (process.env.CARRITO_ABANDONADO_ENABLED !== '1') {
+  console.log('⏸️ Carrito abandonado deshabilitado (CARRITO_ABANDONADO_ENABLED!=1) — job NO iniciado');
+} else if (process.env.DISABLE_JOBS === '1') {
+  console.log('⏸️ DISABLE_JOBS=1 — job de carrito abandonado NO iniciado');
+} else try {
+  const CarritoAbandonadoJob = require('./jobs/carritoAbandonadoJob');
+  CarritoAbandonadoJob.iniciar();
+} catch (error) {
+  console.error('❌ Error inicializando job de carrito abandonado:', error);
+}
+
 // 🏥 ENDPOINT DE HEALTH CHECK BÁSICO
 app.get('/health', (req, res) => {
   res.status(200).json({
