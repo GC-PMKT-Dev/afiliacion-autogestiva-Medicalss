@@ -19,7 +19,7 @@ export function Testimonios() {
         <Reveal as="ul" className="grid grid-cols-1 gap-5 md:grid-cols-3">
           {TESTIMONIOS.map((t) => (
             <li key={t.initials} className="flex">
-              <figure className="flex flex-1 flex-col gap-[18px] rounded-brand-lg border-[1.5px] border-line bg-white p-6 transition-all hover:-translate-y-[3px] hover:shadow-[0_14px_34px_rgba(28,21,32,0.08)]">
+              <figure className="flex flex-1 flex-col gap-[18px] rounded-brand-lg border-[1.5px] border-line bg-white p-6 transition-all hover:-translate-y-[3px] hover:shadow-[0_14px_34px_rgba(18,18,18,0.08)]">
                 <p className="flex gap-[3px]" role="img" aria-label="Calificación: 5 de 5 estrellas">
                   {Array.from({ length: 5 }).map((_, i) => (
                     <Star key={i} className="h-3.5 w-3.5 fill-brand text-brand" />

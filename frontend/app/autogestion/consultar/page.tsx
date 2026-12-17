@@ -117,7 +117,7 @@ function ConsultarForm() {
                 <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-[12px] bg-amber-50 text-amber-600">
                   <AlertCircle className="h-6 w-6" />
                 </div>
-                <h2 className="text-xl font-extrabold tracking-[-0.02em] text-heading">
+                <h2 className="text-xl font-bold text-heading">
                   No encontramos una solicitud a tu nombre
                 </h2>
                 <p className="text-sm text-body">
@@ -158,7 +158,7 @@ function ConsultarForm() {
               <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-[12px] bg-brand text-white">
                 {paso === 'datos' ? <Search className="h-6 w-6" /> : <MessageCircle className="h-6 w-6" />}
               </div>
-              <h2 className="text-2xl font-extrabold tracking-[-0.02em] text-heading">
+              <h2 className="text-2xl font-bold text-heading">
                 {paso === 'datos' ? 'Ver mi solicitud' : 'Verificá tu identidad'}
               </h2>
               <p className="text-sm text-body">

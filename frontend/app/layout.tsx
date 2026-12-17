@@ -1,6 +1,6 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Inter, Geist_Mono } from 'next/font/google'
+import { Inter, Geist_Mono, Montserrat } from 'next/font/google'
 import { Toaster } from '@/components/ui/sonner'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { AuthProvider } from '@/lib/auth-context'
@@ -9,6 +9,17 @@ import './globals.css'
 const inter = Inter({
   subsets: ['latin'],
   variable: '--font-inter',
+  display: 'swap',
+})
+
+// Tipografía del design system de Cober. La usan el funnel de autogestión y
+// las pantallas de auth (.tema-cober / --font-brand en globals.css). Va en el
+// <html> para que la variable exista también en lo que se monta en <body>
+// fuera del funnel (dropdown de Google Places, toasts).
+const montserrat = Montserrat({
+  subsets: ['latin'],
+  weight: ['300', '400', '500', '600', '700', '800'],
+  variable: '--font-montserrat',
   display: 'swap',
 })
 
@@ -41,7 +52,7 @@ export default function RootLayout({
   return (
     <html
       lang="es"
-      className={`bg-background ${inter.variable} ${geistMono.variable}`}
+      className={`bg-background ${inter.variable} ${montserrat.variable} ${geistMono.variable}`}
     >
       <body className="font-sans antialiased">
         <AuthProvider>

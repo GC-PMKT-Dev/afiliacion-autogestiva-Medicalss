@@ -61,7 +61,7 @@ function ContinuarContent() {
           <SectionCard>
             <div className="space-y-2 text-center">
               <p className="text-[10px] font-bold uppercase tracking-widest text-brand-text">Solicitud en curso</p>
-              <h2 className="text-xl font-extrabold tracking-[-0.02em] text-heading">¡Qué bueno verte de nuevo!</h2>
+              <h2 className="text-xl font-bold text-heading">¡Qué bueno verte de nuevo!</h2>
               <p className="text-sm text-body">
                 Guardamos todo lo que cargaste
                 {borrador.plan_nombre ? (
@@ -77,7 +77,7 @@ function ContinuarContent() {
             <div className="rounded-brand-lg bg-surface-1 p-4">
               <div className="flex items-end justify-between">
                 <span className="text-xs font-semibold uppercase tracking-wider text-brand-muted">Completado</span>
-                <span className="text-3xl font-extrabold tracking-[-0.02em] text-heading">{progreso}%</span>
+                <span className="text-3xl font-bold text-heading">{progreso}%</span>
               </div>
               <div
                 className="mt-2 h-2.5 overflow-hidden rounded-full bg-white"
@@ -129,7 +129,7 @@ function ContinuarContent() {
       <div className="mx-auto max-w-md">
         <SectionCard>
           <div className="space-y-2 text-center">
-            <h2 className="text-xl font-extrabold tracking-[-0.02em] text-heading">
+            <h2 className="text-xl font-bold text-heading">
               Retomá tu afiliación
             </h2>
             <p className="text-sm text-body">

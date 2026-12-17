@@ -406,7 +406,7 @@ export function PasoSalud({
                 {rolDe(persona, idx)}
                 {varias && ` · Persona ${idx + 1} de ${salud.length}`}
               </p>
-              <h3 className="truncate text-base font-bold tracking-tight text-heading">
+              <h3 className="truncate text-base font-bold text-heading">
                 Declaración de salud de {persona.nombre}
               </h3>
               <div className="mt-1.5 flex items-center gap-2">

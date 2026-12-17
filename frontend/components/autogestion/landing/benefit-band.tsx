@@ -31,7 +31,7 @@ export function BenefitBand() {
           </p>
           <h2
             id="benefit-title"
-            className="text-[clamp(1.5rem,3vw,2.25rem)] font-bold leading-[1.2] tracking-[-0.025em] text-white"
+            className="text-2xl font-bold leading-tight text-white sm:text-3xl md:text-4xl"
           >
             Afiliarte online tiene un beneficio extra
           </h2>

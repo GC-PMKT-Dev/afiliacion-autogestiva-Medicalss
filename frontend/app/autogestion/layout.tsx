@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from 'next'
 import Script from 'next/script'
-import { poppins } from './fonts'
 import { AnalyticsProvider } from '@/components/autogestion/analytics-provider'
 import { RouteTracker } from '@/components/autogestion/route-tracker'
 import { FieldTracker } from '@/components/autogestion/field-tracker'
@@ -36,11 +35,11 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   colorScheme: 'light',
-  themeColor: '#002850',
+  themeColor: '#660E80',
 }
 
-// El funnel de autogestión vive aislado del resto de la app: tipografía Poppins,
-// tokens de marca Cober y solo modo claro (ver .autogestion-root en
+// El funnel de autogestión vive aislado del resto de la app: tipografía Montserrat,
+// tokens de marca Cober (design system) y solo modo claro (ver .tema-cober y .autogestion-root en
 // app/globals.css). Sin ThemeProvider — el toggle claro/oscuro se eliminó.
 export default function AutogestionLayout({
   children,
@@ -48,7 +47,7 @@ export default function AutogestionLayout({
   children: React.ReactNode
 }) {
   return (
-    <div className={`${poppins.variable} autogestion-root min-h-screen`}>
+    <div className="autogestion-root tema-cober min-h-screen">
       {GTM_ID && (
         <>
         <Script id="gtm" strategy="afterInteractive">

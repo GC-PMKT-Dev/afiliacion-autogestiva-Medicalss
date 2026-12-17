@@ -180,7 +180,7 @@ function FamiliaresEditor({
       <div className="mb-4 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <Users className="h-5 w-5 text-brand" />
-          <h2 className="text-lg font-semibold tracking-tight text-heading">Grupo familiar</h2>
+          <h2 className="text-lg font-semibold text-heading">Grupo familiar</h2>
         </div>
         <button
           type="button"
@@ -288,7 +288,7 @@ function DatosFormulario({
       <section>
         <div className="mb-4 flex items-center gap-2">
           <Briefcase className="h-5 w-5 text-brand" />
-          <h2 className="text-lg font-semibold tracking-tight text-heading">Tu situación</h2>
+          <h2 className="text-lg font-semibold text-heading">Tu situación</h2>
         </div>
         <div className="space-y-4 rounded-brand border border-line bg-white p-4 shadow-sm">
           <div>
@@ -437,7 +437,7 @@ function PlanCard({ plan, destacado }: { plan: CotizacionPlan; destacado: boolea
       )}
       <div className="mb-4 flex items-center justify-between gap-4">
         <div>
-          <h3 className="text-2xl font-extrabold tracking-[-0.02em] text-ink">{plan.plan_nombre}</h3>
+          <h3 className="text-2xl font-bold text-ink">{plan.plan_nombre}</h3>
           {info?.sub && <p className="mt-0.5 text-xs font-medium text-brand-muted">{info.sub}</p>}
           <p className="mt-1 text-xs font-medium uppercase tracking-widest text-brand-muted">
             {plan.detalles.length} integrante{plan.detalles.length !== 1 ? 's' : ''}
@@ -449,7 +449,7 @@ function PlanCard({ plan, destacado }: { plan: CotizacionPlan; destacado: boolea
               {formatCurrency(precio.lista)}
             </div>
           )}
-          <div className="text-2xl font-extrabold tracking-[-0.02em] text-heading sm:text-3xl">
+          <div className="text-2xl font-bold text-heading sm:text-3xl">
             {formatCurrency(plan.total_final)}
           </div>
           <p className="mt-1 text-[10px] font-bold uppercase tracking-widest text-brand-muted/70">
@@ -492,7 +492,7 @@ function PlanCard({ plan, destacado }: { plan: CotizacionPlan; destacado: boolea
               </FilaPrecio>
             )}
           </div>
-          <div className="mt-2 flex justify-between border-t border-line pt-2 text-sm font-extrabold text-heading">
+          <div className="mt-2 flex justify-between border-t border-line pt-2 text-sm font-bold text-heading">
             <span>Total mes</span>
             <span>{formatCurrency(plan.total_final)}</span>
           </div>
@@ -727,7 +727,7 @@ function CotizadorContent() {
       )}
 
       <div className="mb-8 space-y-2">
-        <h2 className="text-2xl font-extrabold tracking-[-0.02em] text-heading">Cotizá tu plan</h2>
+        <h2 className="text-2xl font-bold text-heading">Cotizá tu plan</h2>
         {maxDescuento > 0 && (
           <p className="text-sm text-body">
             Al hacerlo a través de este canal recibís hasta {maxDescuento}% de ahorro en tu cuota.
@@ -752,7 +752,7 @@ function CotizadorContent() {
         <div className="lg:col-span-7">
           <div className="mb-6 flex items-center gap-2">
             <Calculator className="h-5 w-5 text-brand" />
-            <h2 className="text-xl font-semibold tracking-tight text-heading">Planes disponibles para vos</h2>
+            <h2 className="text-xl font-semibold text-heading">Planes disponibles para vos</h2>
           </div>
           {cargandoInicial ? (
             <div className="flex h-64 items-center justify-center rounded-brand-lg border border-dashed border-line bg-white">

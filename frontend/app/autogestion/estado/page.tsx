@@ -366,7 +366,7 @@ function EstadoContent() {
             <p className="text-[10px] font-bold uppercase tracking-widest text-brand-muted">
               Solicitud {data.numero_poliza}
             </p>
-            <h2 className="mt-1 text-2xl font-extrabold tracking-[-0.02em] text-heading">{data.estado_label}</h2>
+            <h2 className="mt-1 text-2xl font-bold text-heading">{data.estado_label}</h2>
             {data.motivo && <p className="mt-2 text-sm text-body">{data.motivo}</p>}
             <p className="mt-2 text-xs text-brand-muted">
               {data.creado_at && <>Generada el {fecha(data.creado_at)}. </>}
@@ -383,12 +383,12 @@ function EstadoContent() {
               <div className="flex items-end justify-between rounded-brand bg-brand-soft p-4">
                 <div>
                   <p className="text-[10px] font-bold uppercase tracking-widest text-brand-muted">Plan</p>
-                  <p className="text-lg font-extrabold text-heading">{cot.plan_nombre || '—'}</p>
+                  <p className="text-lg font-bold text-heading">{cot.plan_nombre || '—'}</p>
                   <p className="text-xs text-brand-muted">{cot.tipo_afiliacion || ''}</p>
                 </div>
                 <div className="text-right">
                   <p className="text-[10px] font-bold uppercase tracking-widest text-brand-muted">Cuota mensual</p>
-                  <p className="text-xl font-extrabold text-brand-text">{formatCurrency(num(cot.total_final))}</p>
+                  <p className="text-xl font-bold text-brand-text">{formatCurrency(num(cot.total_final))}</p>
                 </div>
               </div>
               <Grid>

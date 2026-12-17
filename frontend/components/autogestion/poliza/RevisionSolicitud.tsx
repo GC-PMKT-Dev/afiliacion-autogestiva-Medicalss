@@ -85,7 +85,7 @@ function Bloque({
         <div className="flex min-w-0 items-center gap-3">
           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[12px] bg-brand text-white">{icon}</div>
           <div className="min-w-0">
-            <h3 className="text-sm font-semibold tracking-tight text-heading">{titulo}</h3>
+            <h3 className="text-sm font-semibold text-heading">{titulo}</h3>
             {subtitulo && <p className="text-xs text-brand-muted">{subtitulo}</p>}
           </div>
         </div>
@@ -324,7 +324,7 @@ export function RevisionSolicitudModal({
                     <ClipboardCheck className="h-5 w-5" />
                   </div>
                   <div className="min-w-0">
-                    <h2 id="revision-titulo" className="text-lg font-bold tracking-tight text-heading">
+                    <h2 id="revision-titulo" className="text-lg font-bold text-heading">
                       Revisá tu solicitud antes de enviarla
                     </h2>
                     <p className="mt-0.5 text-sm text-body">

@@ -62,7 +62,7 @@ export function PasoResumen({
         className="rounded-brand-lg border border-line bg-white p-6 text-center shadow-sm"
       >
         <CheckCircle2 className="mx-auto mb-3 h-10 w-10 text-brand" />
-        <h2 className="text-xl font-bold tracking-tight text-heading">Revisá tu solicitud</h2>
+        <h2 className="text-xl font-bold text-heading">Revisá tu solicitud</h2>
         <p className="mx-auto mt-1 max-w-md text-sm text-body">
           Antes de enviarla te mostramos todos tus datos para que confirmes que son correctos.
         </p>

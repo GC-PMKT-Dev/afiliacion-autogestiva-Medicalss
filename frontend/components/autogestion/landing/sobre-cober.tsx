@@ -11,7 +11,8 @@ function FeatureGlyph({ name }: { name: FeatureIcon }) {
     viewBox: '0 0 20 20',
     fill: 'none',
     'aria-hidden': true,
-    stroke: '#002850',
+    stroke: 'currentColor',
+    className: 'text-brand',
     strokeWidth: 1.4,
     strokeLinecap: 'round' as const,
     strokeLinejoin: 'round' as const,
@@ -50,7 +51,7 @@ export function SobreCober() {
       <div className={container}>
         <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-2 lg:gap-16">
           <Reveal className="order-2 md:order-1">
-            <figure className="overflow-hidden rounded-brand-xl shadow-[0_12px_48px_rgba(28,21,32,0.11)]">
+            <figure className="overflow-hidden rounded-brand-xl shadow-[0_12px_48px_rgba(18,18,18,0.11)]">
               <Image
                 src={publicAsset('/img/content/salud-familia-900.webp')}
                 alt="Familia compartiendo un momento en su casa"
@@ -66,7 +67,7 @@ export function SobreCober() {
                   key={s.dd}
                   className={`bg-white px-1.5 py-3.5 text-center ${i > 0 ? 'border-l border-line' : ''}`}
                 >
-                  <dt className="text-lg font-bold tracking-[-0.02em] text-brand-text">{s.dt}</dt>
+                  <dt className="text-lg font-bold text-brand-text">{s.dt}</dt>
                   <dd className="mt-[3px] text-[10px] font-medium leading-[1.3] text-brand-muted">
                     {s.dd}
                   </dd>

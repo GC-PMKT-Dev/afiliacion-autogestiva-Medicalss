@@ -844,7 +844,7 @@ function PolizaContent() {
       <AutogestionShell>
         <div className="mx-auto max-w-md rounded-brand-lg border border-line bg-white p-10 text-center shadow-sm">
           <CheckCircle2 className="mx-auto mb-4 h-12 w-12 text-brand" />
-          <h2 className="text-xl font-bold tracking-tight text-heading">¡Solicitud enviada!</h2>
+          <h2 className="text-xl font-bold text-heading">¡Solicitud enviada!</h2>
           <p className="mt-2 text-sm text-body">
             Tu solicitud de afiliación fue recibida correctamente y será evaluada por el equipo
             comercial y el equipo médico. Nos pondremos en contacto con vos a la brevedad.
@@ -876,7 +876,7 @@ function PolizaContent() {
       <AutogestionShell>
         <div className="mx-auto max-w-md rounded-brand-lg border border-line bg-white p-10 text-center shadow-sm">
           <AlertCircle className="mx-auto mb-4 h-12 w-12 text-amber-500" />
-          <h2 className="text-xl font-bold tracking-tight text-heading">
+          <h2 className="text-xl font-bold text-heading">
             Solicitud recibida, faltan documentos
           </h2>
           <p className="mt-2 text-sm text-body">
@@ -922,7 +922,7 @@ function PolizaContent() {
 
   return (
     <AutogestionShell>
-      <h1 className="mb-6 text-2xl font-extrabold tracking-[-0.02em] text-heading">
+      <h1 className="mb-6 text-2xl font-bold text-heading">
         Solicitud de afiliación
       </h1>
       {borradorRetomado && (

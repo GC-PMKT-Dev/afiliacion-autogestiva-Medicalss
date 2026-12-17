@@ -12,7 +12,7 @@ export function CtaBand() {
       <Reveal className="mx-auto max-w-[680px]">
         <h2
           id="cta-band-title"
-          className="mb-2.5 text-[clamp(1.4rem,2.8vw,1.875rem)] font-bold tracking-[-0.025em] text-heading"
+          className="mb-2.5 text-2xl font-bold text-heading sm:text-3xl"
         >
           ¿Todo listo para empezar?
         </h2>

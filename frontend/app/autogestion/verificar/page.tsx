@@ -191,7 +191,7 @@ function VerificarForm() {
               <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-[12px] bg-brand text-white">
                 <MessageCircle className="h-6 w-6" />
               </div>
-              <h2 className="text-2xl font-extrabold tracking-[-0.02em] text-heading">
+              <h2 className="text-2xl font-bold text-heading">
                 Verificá tu identidad
               </h2>
               <p className="text-sm text-body">

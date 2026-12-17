@@ -14,14 +14,16 @@ export function AuthCard({
   className?: string
   children: React.ReactNode
 }) {
+  // Header violeta de marca (#660E80) con el logo blanco; los botones del
+  // formulario heredan --primary negro de .tema-cober (design system Cober).
   const headerColor = {
-    primary: 'bg-primary text-primary-foreground',
-    success: 'bg-emerald-600 text-white',
+    primary: 'bg-brand text-white',
+    success: 'bg-success text-white',
     destructive: 'bg-destructive text-white',
   }[variant]
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-muted/40 p-4">
+    <div className="tema-cober flex min-h-screen items-center justify-center bg-brand-50 p-4">
       <Card className={cn('w-full max-w-md gap-0 py-0', className)}>
         <div className={cn('flex flex-col items-center gap-3 rounded-t-xl px-6 py-8', headerColor)}>
           {/* publicAsset: la app se sirve bajo basePath y con images.unoptimized

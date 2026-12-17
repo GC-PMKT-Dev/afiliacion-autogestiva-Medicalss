@@ -21,7 +21,7 @@ export function Planes() {
           {PLANES.map((p) => (
             <li
               key={p.id}
-              className={`relative flex flex-col overflow-hidden rounded-brand-lg border-[1.5px] bg-white transition-all hover:-translate-y-[3px] hover:shadow-[0_14px_34px_rgba(28,21,32,0.09)] ${
+              className={`relative flex flex-col overflow-hidden rounded-brand-lg border-[1.5px] bg-white transition-all hover:-translate-y-[3px] hover:shadow-[0_14px_34px_rgba(18,18,18,0.09)] ${
                 p.tier === 2 ? 'border-plan-2/30' : 'border-line'
               }`}
             >
@@ -34,7 +34,7 @@ export function Planes() {
               <div className="flex flex-1 flex-col p-5 pb-6">
                 <p className="mb-0.5 flex items-center gap-2">
                   <span className={`h-[9px] w-[9px] shrink-0 rounded-full ${PLAN_BAR[p.tier]}`} aria-hidden="true" />
-                  <span className="text-lg font-bold tracking-[-0.02em] text-ink">{p.name}</span>
+                  <span className="text-lg font-bold text-ink">{p.name}</span>
                 </p>
                 <p className="mb-4 text-xs font-medium text-brand-muted">{p.sub}</p>
                 <ul className="flex flex-col gap-2.5">

@@ -32,7 +32,7 @@ function FieldError({ id, children }: { id?: string; children: React.ReactNode }
   )
 }
 
-/** Inputs del inicio: fondo blanco y borde rosado (como el diseño), rojo si hay error. */
+/** Inputs del inicio: fondo blanco y borde de marca, rojo si hay error. */
 function clasesInputIniciar(invalid = false) {
   return `w-full rounded-[10px] border bg-white px-4 py-3.5 text-[15px] font-medium text-ink transition-all placeholder:text-brand-muted/60 focus:outline-none focus:ring-2 ${
     invalid
@@ -59,7 +59,7 @@ function EtiquetaCampo({ htmlFor, listo, children }: { htmlFor: string; listo: b
   )
 }
 
-/** Círculo rosa con check, usado en los beneficios. */
+/** Círculo de marca con check, usado en los beneficios. */
 function CheckMarca({ chico = false }: { chico?: boolean }) {
   return (
     <span
@@ -77,7 +77,7 @@ function EncabezadoSeccion({ icono, children }: { icono: React.ReactNode; childr
       <span className="flex h-9 w-9 items-center justify-center rounded-[10px] bg-brand-soft text-brand" aria-hidden="true">
         {icono}
       </span>
-      <h3 className="text-[16px] font-semibold tracking-tight text-ink">{children}</h3>
+      <h3 className="text-[16px] font-semibold text-ink">{children}</h3>
     </div>
   )
 }
@@ -303,7 +303,7 @@ function AutogestionForm() {
             <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
             Oferta exclusiva
           </span>
-          <h1 data-mapa="titulo" className="text-[32px] font-extrabold leading-[1.08] tracking-[-0.03em] text-ink sm:text-[44px] lg:text-[48px] xl:text-[54px]">
+          <h1 data-mapa="titulo" className="text-3xl font-bold leading-[1.1] text-ink sm:text-4xl lg:text-5xl">
             Afiliate online y obtené <span className="block text-brand-cta">hasta {BENEFICIO_OFF}*</span>
           </h1>
           <p data-mapa="bajada" className="max-w-[560px] text-[15px] leading-relaxed text-body lg:text-[18px]">
@@ -353,12 +353,12 @@ function AutogestionForm() {
                     <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-[12px] bg-brand text-white">
                       <MessageCircle className="h-6 w-6" />
                     </div>
-                    <h2 className="text-2xl font-extrabold tracking-[-0.02em] text-heading">Confirmá tu WhatsApp</h2>
+                    <h2 className="text-2xl font-bold text-heading">Confirmá tu WhatsApp</h2>
                     <p className="text-sm text-body">Vamos a enviarte el código de verificación por WhatsApp a este número:</p>
                   </div>
 
                   <div className="rounded-brand border border-line bg-surface-1 px-4 py-4 text-center">
-                    <span className="text-xl font-extrabold tracking-tight text-heading">
+                    <span className="text-xl font-bold text-heading">
                       {formatearTelefonoAR(form.telefono)}
                     </span>
                   </div>
@@ -393,7 +393,7 @@ function AutogestionForm() {
               >
                 <SectionCard>
                   <div className="space-y-2">
-                    <h2 className="text-2xl font-extrabold tracking-[-0.02em] text-heading">Cotizá tu cobertura</h2>
+                    <h2 className="text-2xl font-bold text-heading">Cotizá tu cobertura</h2>
                     <p className="text-sm text-body">
                       Completá tus datos y conocé tu cotización con descuento exclusivo.
                     </p>

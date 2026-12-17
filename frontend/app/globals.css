@@ -8,34 +8,49 @@
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
-  /* Cober — identidad de marca (azul marino #002850 y turquesa #00c0b0 del logo
-     public/logo-cober.png). Solo se usa en el funnel de autogestión
-     (app/autogestion/**, components/autogestion/**). No interviene en el tema
-     shadcn (--primary, etc.) de las pantallas de staff. */
-  --font-poppins: var(--font-poppins-local), 'Poppins', system-ui, -apple-system,
-    'Segoe UI', Roboto, sans-serif;
+  /* Cober — identidad de marca según el design system oficial
+     (https://design-sistem-cober.vercel.app/): color cober #660E80 + escala de
+     grises brand-50..700 y tipografía Montserrat. Se usa en el funnel de
+     autogestión (app/autogestion/**, components/autogestion/**) y en las
+     pantallas de auth. El tema shadcn de esas pantallas se redefine con
+     .tema-cober; el :root de staff (admin/backoffice) no cambia.
+     Los tonos con color-mix() derivan del violeta: el DS no los define. */
+  --font-brand: var(--font-montserrat), 'Montserrat', Inter, system-ui,
+    sans-serif;
 
-  --color-brand: #002850;
-  --color-brand-dark: #001a36;
-  --color-brand-cta: #003b73;
-  --color-brand-text: #003366;
-  --color-brand-soft: #e6f7f5;
-  --color-brand-soft-2: #d5f1ee;
-  --color-brand-border: #a8e3dc;
-  --color-heading: #404040;
-  --color-ink: #0f1b2a;
-  --color-ink-2: #2b3a4d;
-  --color-body: #485566;
-  --color-brand-muted: #637083;
-  --color-surface-1: #f2f8fa;
-  --color-surface-2: #f8fbfc;
-  --color-line: #dde7ee;
-  --color-line-soft: #ecf2f6;
-  --color-footer: #0d1117;
-  --color-plan-1: #00a99a;
-  --color-plan-2: #002850;
-  --color-plan-3: #d98400;
-  --color-plan-4: #333333;
+  /* Escala oficial del DS (bg-brand-50 … bg-brand-800). */
+  --color-brand-50: #f7f7f7;
+  --color-brand-100: #ededed;
+  --color-brand-200: #d6d6d6;
+  --color-brand-300: #b3b3b3;
+  --color-brand-400: #8c8c8c;
+  --color-brand-500: #666666;
+  --color-brand-600: #404040;
+  --color-brand-700: #262626;
+  --color-brand-800: #660e80;
+
+  /* Tokens semánticos del funnel, mapeados a la paleta del DS. */
+  --color-brand: #660e80;
+  --color-brand-dark: color-mix(in srgb, #660e80 80%, black);
+  --color-brand-cta: #000000;
+  --color-brand-text: #660e80;
+  --color-brand-soft: color-mix(in srgb, #660e80 7%, white);
+  --color-brand-soft-2: color-mix(in srgb, #660e80 12%, white);
+  --color-brand-border: color-mix(in srgb, #660e80 30%, white);
+  --color-heading: #262626;
+  --color-ink: #121212;
+  --color-ink-2: #262626;
+  --color-body: #404040;
+  --color-brand-muted: #666666;
+  --color-surface-1: #f7f7f7;
+  --color-surface-2: #fbfbfb;
+  --color-line: #e5e5e5;
+  --color-line-soft: #ededed;
+  --color-footer: #262626;
+  --color-plan-1: #660e80;
+  --color-plan-2: #262626;
+  --color-plan-3: #666666;
+  --color-plan-4: #8c8c8c;
 
   --radius-brand: 8px;
   --radius-brand-lg: 16px;
@@ -229,12 +244,79 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* Raíz del funnel de autogestión: fija tipografía Poppins, color de texto y
-     fondo de marca, y un anillo de foco consistente. Solo aplica dentro de
+  /* Tema Cober (design system oficial) para el funnel de autogestión y las
+     pantallas de auth: redefine las variables shadcn solo dentro de este
+     contenedor, así admin/backoffice conservan su :root. Primario negro como en
+     el DS; el violeta #660E80 queda para marca y acentos (--color-brand). */
+  .tema-cober {
+    --background: #ffffff;
+    --foreground: #121212;
+    --card: #ffffff;
+    --card-foreground: #121212;
+    --popover: #ffffff;
+    --popover-foreground: #121212;
+    --primary: #000000;
+    --primary-foreground: #ffffff;
+    --secondary: #f5f5f5;
+    --secondary-foreground: #121212;
+    --muted: #f5f5f5;
+    --muted-foreground: #737373;
+    --accent: #f5f5f5;
+    --accent-foreground: #121212;
+    --destructive: #ef4444;
+    --destructive-foreground: #ffffff;
+    --success: #22c55e;
+    --success-foreground: #ffffff;
+    --warning: #eab308;
+    --warning-foreground: #121212;
+    --info: #3b82f6;
+    --info-foreground: #ffffff;
+    --border: #e5e5e5;
+    --input: #e5e5e5;
+    --ring: #000000;
+    --radius: 0.5rem;
+    font-family: var(--font-brand);
+    color: var(--foreground);
+  }
+  /* Escala de títulos del DS (h1 text-4xl bold … h6 text-base medium). Está en
+     @layer base: cualquier clase utilitaria del elemento gana igual. */
+  .tema-cober h1 {
+    font-size: 2.25rem;
+    line-height: 2.5rem;
+    font-weight: 700;
+  }
+  .tema-cober h2 {
+    font-size: 1.875rem;
+    line-height: 2.25rem;
+    font-weight: 700;
+  }
+  .tema-cober h3 {
+    font-size: 1.5rem;
+    line-height: 2rem;
+    font-weight: 600;
+  }
+  .tema-cober h4 {
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+    font-weight: 600;
+  }
+  .tema-cober h5 {
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+    font-weight: 500;
+  }
+  .tema-cober h6 {
+    font-size: 1rem;
+    line-height: 1.5rem;
+    font-weight: 500;
+  }
+
+  /* Raíz del funnel de autogestión: fija tipografía Montserrat, color de texto
+     y fondo de marca, y un anillo de foco consistente. Solo aplica dentro de
      app/autogestion (ver app/autogestion/layout.tsx). El funnel es solo modo
      claro: el funnel ya no emite la clase .dark. */
   .autogestion-root {
-    font-family: var(--font-poppins);
+    font-family: var(--font-brand);
     color: var(--color-body);
     background: #ffffff;
     -webkit-font-smoothing: antialiased;
@@ -280,9 +362,9 @@ body > .pac-container {
   padding: 6px;
   border: 1px solid var(--color-line);
   border-radius: var(--radius-brand-lg);
-  box-shadow: 0 18px 40px rgba(28, 21, 32, 0.12);
+  box-shadow: 0 18px 40px rgba(18, 18, 18, 0.12);
   background: #ffffff;
-  font-family: var(--font-poppins);
+  font-family: var(--font-brand);
   z-index: 60;
   overflow: hidden;
   /* Dentro de un Dialog modal (backoffice › Editar póliza) el contenido fuera
@@ -340,12 +422,12 @@ body > .pac-container .pac-icon {
    con :has(); staff no se ve afectado. Advertencias y errores mantienen su color.
    Fuera de @layer y con más especificidad que [data-sonner-toaster][data-sonner-theme]. */
 body:has(.autogestion-root) [data-sonner-toaster] {
-  --success-bg: var(--color-brand-soft, #e6f7f5);
-  --success-border: var(--color-brand-border, #a8e3dc);
-  --success-text: var(--color-brand-text, #003366);
-  --info-bg: var(--color-surface-2, #f8fbfc);
-  --info-border: var(--color-brand-border, #a8e3dc);
-  --info-text: var(--color-heading, #404040);
+  --success-bg: var(--color-brand-soft, #f4edf6);
+  --success-border: var(--color-brand-border, #d1b7d9);
+  --success-text: var(--color-brand-text, #660e80);
+  --info-bg: var(--color-surface-2, #fbfbfb);
+  --info-border: var(--color-brand-border, #d1b7d9);
+  --info-text: var(--color-heading, #262626);
 }
 
 /* Destello del campo al que se lleva el foco cuando falta completarlo

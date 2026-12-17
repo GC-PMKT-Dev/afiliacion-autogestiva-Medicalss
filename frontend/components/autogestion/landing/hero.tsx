@@ -5,9 +5,9 @@ import { btnPrimary, btnLg, btnBlock } from './styles'
 
 function CheckMark() {
   return (
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" className="shrink-0">
-      <circle cx="8" cy="8" r="7.5" stroke="#002850" strokeWidth="1.3" />
-      <path d="M5 8l2.5 2.5 3.5-3.5" stroke="#002850" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" className="shrink-0 text-brand">
+      <circle cx="8" cy="8" r="7.5" stroke="currentColor" strokeWidth="1.3" />
+      <path d="M5 8l2.5 2.5 3.5-3.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   )
 }
@@ -22,7 +22,7 @@ export function Hero() {
       {/* Fondo en colores de Cober (la foto anterior era de Medical's).
           [COMPLETAR: foto de hero de Cober si la hay] */}
       <div
-        className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,#d5f1ee_0%,transparent_55%),radial-gradient(ellipse_at_bottom_left,#fff1d6_0%,transparent_50%),linear-gradient(180deg,#f8fbfc_0%,#eef5f8_100%)]"
+        className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,#ede2f0_0%,transparent_55%),radial-gradient(ellipse_at_bottom_left,#ededed_0%,transparent_50%),linear-gradient(180deg,#fbfbfb_0%,#f7f7f7_100%)]"
         aria-hidden="true"
       />
 
@@ -36,7 +36,7 @@ export function Hero() {
 
         <h1
           id="hero-title"
-          className="mb-7 text-[clamp(2.5rem,8vw,5rem)] font-extrabold leading-[1.06] tracking-[-0.03em] text-heading"
+          className="mb-7 text-3xl font-bold leading-[1.1] text-heading sm:text-4xl md:text-5xl lg:text-6xl"
         >
           Tu plan de salud,
           <br className="hidden sm:inline" /> <span className="text-brand-text">más simple</span>
@@ -47,7 +47,7 @@ export function Hero() {
             Afiliate a Cober de forma 100% online y obtené
           </p>
           <p className="text-[clamp(15px,2.2vw,17px)] leading-[1.7] text-body">
-            <strong className="mb-1.5 block text-[clamp(1.375rem,3.5vw,2.25rem)] font-extrabold leading-[1.1] tracking-[-0.02em] text-brand-text">
+            <strong className="mb-1.5 block text-2xl font-bold leading-[1.1] text-brand-text sm:text-3xl md:text-4xl">
               hasta {BENEFICIO_OFF}*
             </strong>
             en el plan que elijas afiliándote por este canal.

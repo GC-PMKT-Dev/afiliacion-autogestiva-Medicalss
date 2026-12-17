@@ -78,7 +78,7 @@ function AccesoContent() {
               <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-[12px] bg-red-50 text-red-600">
                 <AlertCircle className="h-6 w-6" />
               </div>
-              <h2 className="text-xl font-extrabold tracking-[-0.02em] text-heading">No pudimos abrir tu afiliación</h2>
+              <h2 className="text-xl font-bold text-heading">No pudimos abrir tu afiliación</h2>
               <p className="text-sm text-body">{error}</p>
             </div>
             <Link href="/autogestion/iniciar" className="mt-4 block">

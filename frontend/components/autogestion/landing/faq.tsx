@@ -22,8 +22,8 @@ export function Faq() {
                   className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-soft transition-transform duration-300 group-open:rotate-45"
                   aria-hidden="true"
                 >
-                  <svg width="11" height="11" viewBox="0 0 11 11" fill="none">
-                    <path d="M5.5 1.5v8M1.5 5.5h8" stroke="#002850" strokeWidth="1.5" strokeLinecap="round" />
+                  <svg width="11" height="11" viewBox="0 0 11 11" fill="none" className="text-brand">
+                    <path d="M5.5 1.5v8M1.5 5.5h8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
                   </svg>
                 </span>
               </summary>

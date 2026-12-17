@@ -42,7 +42,7 @@ export function LandingHeader() {
     <header
       className={`fixed inset-x-0 top-0 z-50 border-b backdrop-blur-md transition-colors ${
         scrolled
-          ? 'border-line bg-white/95 shadow-[0_1px_10px_rgba(28,21,32,0.07)]'
+          ? 'border-line bg-white/95 shadow-[0_1px_10px_rgba(18,18,18,0.07)]'
           : 'border-transparent bg-white/85'
       }`}
     >
@@ -65,7 +65,7 @@ export function LandingHeader() {
             <a
               key={l.href}
               href={l.href}
-              className="text-sm text-[#505353] transition-colors hover:text-brand-text"
+              className="text-sm text-body transition-colors hover:text-brand-text"
             >
               {l.label}
             </a>

@@ -191,7 +191,7 @@ export function PSection({
               {icon}
             </div>
           )}
-          <span data-clarity-mask={ocultarTitulo || undefined} className="truncate text-sm font-semibold tracking-tight text-heading">{title}</span>
+          <span data-clarity-mask={ocultarTitulo || undefined} className="truncate text-sm font-semibold text-heading">{title}</span>
           {badge}
         </div>
         <ChevronDown className={`h-4 w-4 shrink-0 text-brand-muted transition-transform ${open ? 'rotate-180' : ''}`} />

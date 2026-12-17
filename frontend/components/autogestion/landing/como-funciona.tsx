@@ -23,8 +23,8 @@ export function ComoFunciona() {
                 <span
                   className={`flex h-12 w-12 items-center justify-center rounded-[12px] border text-sm font-bold ${
                     i === 0
-                      ? 'border-transparent bg-brand-cta text-white shadow-[0_4px_14px_rgba(0,40,80,0.25)]'
-                      : 'border-line bg-white text-brand-text shadow-[0_1px_4px_rgba(28,21,32,0.06)]'
+                      ? 'border-transparent bg-brand-cta text-white shadow-[0_4px_14px_rgba(18,18,18,0.25)]'
+                      : 'border-line bg-white text-brand-text shadow-[0_1px_4px_rgba(18,18,18,0.06)]'
                   }`}
                 >
                   {s.n}

@@ -42,7 +42,7 @@ const idSubtitulo = (seccionId: string, i: number) => `${seccionId}-${i}`
 function BloqueTexto({ bloque, id }: { bloque: Bloque; id: string }) {
   if (bloque.tipo === 'h') {
     return (
-      <h3 id={id} className="scroll-mt-24 pt-3 text-sm font-semibold tracking-tight text-heading">
+      <h3 id={id} className="scroll-mt-24 pt-3 text-sm font-semibold text-heading">
         {bloque.texto}
       </h3>
     )
@@ -121,7 +121,7 @@ function TerminosContent() {
           ) : (
             <AlertCircle className="mx-auto mb-4 h-11 w-11 text-brand" />
           )}
-          <h1 className="text-xl font-bold tracking-tight text-heading">
+          <h1 className="text-xl font-bold text-heading">
             {bloqueado ? 'Esta página no está disponible' : 'No pudimos cargar los términos'}
           </h1>
           <p className="mt-2 text-sm text-body">
@@ -160,7 +160,7 @@ function TerminosContent() {
           <FileText className="h-6 w-6" />
         </div>
         <div className="min-w-0">
-          <h1 className="text-2xl font-extrabold tracking-[-0.02em] text-heading">{terminos.titulo}</h1>
+          <h1 className="text-2xl font-bold text-heading">{terminos.titulo}</h1>
           <p className="mt-1 max-w-2xl text-sm text-body">
             Son las condiciones que aceptás al enviar tu solicitud de afiliación a Cober. Leelas con atención
             antes de confirmar.
@@ -216,7 +216,7 @@ function TerminosContent() {
               id={s.id}
               className="scroll-mt-24 rounded-brand-lg border border-line bg-white p-6 shadow-sm sm:p-8"
             >
-              <h2 className="mb-4 flex items-baseline gap-2 text-lg font-bold tracking-tight text-heading">
+              <h2 className="mb-4 flex items-baseline gap-2 text-lg font-bold text-heading">
                 <span className="text-brand-text">{si + 1}.</span>
                 {s.titulo}
               </h2>

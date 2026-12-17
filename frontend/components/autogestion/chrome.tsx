@@ -1,8 +1,9 @@
 'use client'
 
 // Shell visual del funnel de autogestión (verificar / cotizador / póliza y el
-// form de inicio). Identidad de marca Cober: paleta azul marino/turquesa, tipografía
-// Poppins (heredada de .autogestion-root), radios de 8/16px, solo modo claro.
+// form de inicio). Identidad de marca Cober (design system): violeta #660E80 +
+// grises, CTA negro, tipografía Montserrat (heredada de .autogestion-root),
+// radios de 8/16px, solo modo claro.
 // Tokens definidos en app/globals.css (@theme: --color-brand*, --radius-brand*).
 // El landing de marketing (app/autogestion/page.tsx) NO usa este shell: tiene su
 // propio header/footer en components/autogestion/landing/.
@@ -184,7 +185,7 @@ export function SectionHeaderIcon({
         {icon}
       </div>
       <div className="min-w-0">
-        <h3 className="text-sm font-semibold tracking-tight text-heading">{title}</h3>
+        <h3 className="text-sm font-semibold text-heading">{title}</h3>
         {subtitle && <p className="text-xs text-brand-muted">{subtitle}</p>}
       </div>
     </div>
@@ -249,7 +250,7 @@ export function PrimaryButton({
 }: React.ButtonHTMLAttributes<HTMLButtonElement>) {
   return (
     <button
-      className={`flex w-full items-center justify-center gap-1.5 rounded-brand bg-brand-cta py-4 text-sm font-bold uppercase tracking-[0.04em] text-white shadow-[0_4px_14px_rgba(0,40,80,0.22)] transition-all hover:-translate-y-px hover:bg-brand hover:shadow-[0_8px_22px_rgba(0,40,80,0.3)] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0 disabled:hover:bg-brand-cta disabled:hover:shadow-[0_4px_14px_rgba(0,40,80,0.22)] ${className}`}
+      className={`flex w-full items-center justify-center gap-1.5 rounded-brand bg-brand-cta py-4 text-sm font-bold uppercase tracking-[0.04em] text-white shadow-[0_4px_14px_rgba(18,18,18,0.22)] transition-all hover:-translate-y-px hover:bg-brand hover:shadow-[0_8px_22px_rgba(18,18,18,0.3)] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0 disabled:hover:bg-brand-cta disabled:hover:shadow-[0_4px_14px_rgba(18,18,18,0.22)] ${className}`}
       {...rest}
     >
       {children}
