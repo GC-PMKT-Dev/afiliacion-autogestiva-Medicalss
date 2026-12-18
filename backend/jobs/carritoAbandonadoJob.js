@@ -10,11 +10,48 @@
 // payload con estado 'simulado', sin enviar nada. Sirve para revisar en la base
 // qué se mandaría antes de tener el endpoint.
 //
+// Horario hábil (el lead lo trabaja una persona): sólo corre de lunes a
+// viernes de 9 a 18 h de Buenos Aires, fuera de feriados nacionales, y la
+// inactividad se cuenta en minutos hábiles — misma regla que la reasignación
+// automática de cober360 (jobs/ReasignacionAutomaticaJob.js).
+//
 // Ver models/clientes/carritoAbandonadoModel.js para la regla de detección.
 
 const cron = require('node-cron');
 const axios = require('axios');
 const CarritoAbandonadoModel = require('../models/clientes/carritoAbandonadoModel');
+const Holidays = require('../utils/holidays');
+
+const HORA_INICIO = 9;
+const HORA_FIN = 18; // inclusive: corre hasta las 18:59, igual que la reasignación
+
+/** Día de semana (0=domingo), hora y fecha (YYYY-MM-DD) en Buenos Aires. */
+function ahoraBA(fecha = new Date()) {
+  const p = Object.fromEntries(
+    new Intl.DateTimeFormat('en-US', {
+      timeZone: Holidays.TIMEZONE,
+      weekday: 'short', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23',
+    })
+      .formatToParts(fecha)
+      .map((x) => [x.type, x.value])
+  );
+  const dias = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+  return { dia: dias[p.weekday], hora: Number(p.hour), fecha: `${p.year}-${p.month}-${p.day}` };
+}
+
+/** null si es horario hábil; si no, el motivo por el que no corre. */
+async function fueraDeHorario(fecha = new Date()) {
+  const { dia, hora } = ahoraBA(fecha);
+  if (dia === 0 || dia === 6 || hora < HORA_INICIO || hora > HORA_FIN) return 'fuera de L-V 9-18 h';
+  const feriado = await Holidays.isHoliday(fecha);
+  if (feriado) return `feriado (${feriado.localName || feriado.name})`;
+  return null;
+}
+
+/** 09:00 de hoy en Buenos Aires expresado en UTC (Argentina es UTC-3 fijo). */
+function inicioJornadaUtc(fecha = new Date()) {
+  return `${ahoraBA(fecha).fecha} ${String(HORA_INICIO + 3).padStart(2, '0')}:00:00`;
+}
 
 const entero = (valor, porDefecto) => {
   const n = parseInt(valor, 10);
@@ -26,7 +63,9 @@ function config() {
     url: (process.env.CARRITO_ABANDONADO_URL || '').trim(),
     token: (process.env.CARRITO_ABANDONADO_TOKEN || '').trim(),
     minutos: entero(process.env.CARRITO_ABANDONADO_MINUTOS, 60),
-    ventanaHoras: entero(process.env.CARRITO_ABANDONADO_VENTANA_HORAS, 48),
+    // 120 h: un lead de viernes a la tarde sigue en ventana el martes después
+    // de un fin de semana largo.
+    ventanaHoras: entero(process.env.CARRITO_ABANDONADO_VENTANA_HORAS, 120),
     // Por defecto sólo teléfonos validados con el código: los no validados
     // pueden tener el número mal escrito. CARRITO_ABANDONADO_SOLO_VERIFICADOS=0
     // los incluye (el payload trae telefono_verificado para distinguirlos).
@@ -73,10 +112,13 @@ async function registrarFalla(cfg, envio, status, detalle) {
 }
 
 async function ejecutar() {
+  const motivo = await fueraDeHorario();
+  if (motivo) return { omitido: motivo };
+
   const cfg = config();
   const simulado = !cfg.url;
 
-  const detectados = await CarritoAbandonadoModel.detectar(cfg);
+  const detectados = await CarritoAbandonadoModel.detectar({ ...cfg, inicioJornadaUtc: inicioJornadaUtc() });
   let nuevos = 0;
   for (const d of detectados) {
     if (await CarritoAbandonadoModel.registrar(d, simulado ? 'simulado' : 'pendiente')) nuevos++;
@@ -120,10 +162,10 @@ async function tick() {
 
 function iniciar() {
   if (task) return;
-  task = cron.schedule('*/5 * * * *', tick);
+  task = cron.schedule('*/5 * * * *', tick, { timezone: Holidays.TIMEZONE });
   const cfg = config();
   console.log(
-    `✅ Job de carrito abandonado iniciado — cada 5 min, inactividad ${cfg.minutos} min` +
+    `✅ Job de carrito abandonado iniciado — cada 5 min en horario hábil (L-V 9-18 h, sin feriados), ${cfg.minutos} min hábiles sin actividad` +
       (cfg.url ? '' : ' (SIMULACIÓN: falta CARRITO_ABANDONADO_URL)')
   );
 }
@@ -135,4 +177,4 @@ function detener() {
   }
 }
 
-module.exports = { iniciar, detener, ejecutar };
+module.exports = { iniciar, detener, ejecutar, fueraDeHorario, inicioJornadaUtc };

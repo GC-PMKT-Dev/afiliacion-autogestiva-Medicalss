@@ -26,6 +26,43 @@ const SQL_TIENE_POLIZA = `EXISTS(
   SELECT 1 FROM polizas p WHERE p.prospecto_id = c.prospecto_id AND p.deleted_at IS NULL
 )`;
 
+// Estado de la asignación vigente del prospecto (la misma que toma
+// autogestionNotificacionesService.vendedorAsignado).
+const SQL_ESTADO_ASIGNACION = `(
+  SELECT a.estado FROM asignaciones a
+  WHERE a.id_prospecto = c.prospecto_id
+  ORDER BY a.fecha_estado DESC, a.id DESC LIMIT 1
+)`;
+
+// Estados (de prospectos o de la asignación) que indican que el lead ya se
+// resolvió por otra vía: venta o póliza en curso con el vendedor, o descartado.
+// Con cualquiera de ellos el lead no es un carrito abandonado.
+const ESTADOS_RESUELTOS = [
+  'Venta',
+  'Póliza generada',
+  'Póliza enviada a supervisor',
+  'Póliza pendiente a firma',
+  'Póliza firmada',
+  'No Interesado',
+  'Fuera de zona',
+  'Fuera de edad',
+  'Preexistencia',
+  'Reafiliación',
+  'prueba interna',
+  'Ya es socio',
+  'Busca otra Cobertura',
+  'Teléfono erróneo',
+  'No le interesa (económico)',
+  'No le interesa cartilla',
+  'No busca cobertura médica',
+  'Dato repetido',
+];
+
+// Inicio de la jornada hábil de hoy (09:00 de Buenos Aires, UTC-3 fijo) llevado
+// a la zona horaria de la base, que es la de los timestamps guardados con NOW().
+// El parámetro es ese instante en UTC ('YYYY-MM-DD 12:00:00').
+const SQL_INICIO_JORNADA = `(CAST(? AS DATETIME) + INTERVAL TIMESTAMPDIFF(MINUTE, UTC_TIMESTAMP(), NOW()) MINUTE)`;
+
 function pasoAbandonado(row) {
   if (!row.telefono_verificado) return 'verificacion_telefono';
   if (!row.prospecto_id) return 'cotizacion';
@@ -52,6 +89,7 @@ function armarPayload(row) {
     solicitud_progreso: row.borrador_id ? row.borrador_progreso : null,
     edad: row.edad ?? null,
     prospecto_estado: row.prospecto_estado || null,
+    asignacion_estado: row.asignacion_estado || null,
     planes_cotizados: Number(row.planes_cotizados) || 0,
     // Plan elegido en la solicitud (borrador). Sin borrador, no hay elección.
     cotizacion_elegida: row.cot_id
@@ -69,17 +107,24 @@ function armarPayload(row) {
 
 const CarritoAbandonadoModel = {
   /**
-   * Clientes sin póliza, inactivos hace >= `minutos`, dados de alta en las
-   * últimas `ventanaHoras` (para no informar leads históricos al activarlo) y
-   * que todavía no tienen fila en carrito_abandonado_envios.
+   * Clientes sin póliza ni estado resuelto, con >= `minutos` HÁBILES sin
+   * actividad, dados de alta en las últimas `ventanaHoras` (para no informar
+   * leads históricos al activarlo) y que todavía no tienen fila en
+   * carrito_abandonado_envios.
+   *
+   * Minutos hábiles (misma regla que la reasignación automática de cober360):
+   * si la última actividad es anterior a las 09:00 de hoy (noche, fin de semana
+   * o feriado), se cuenta desde las 09:00 de hoy. `inicioJornadaUtc` es ese
+   * instante en UTC; el job sólo llama a detectar() en horario hábil.
    */
-  async detectar({ minutos, ventanaHoras, soloVerificados, lote }) {
+  async detectar({ minutos, ventanaHoras, soloVerificados, lote, inicioJornadaUtc }) {
     const [rows] = await db.query(
       `SELECT
          c.id AS cliente_id, c.prospecto_id, c.nombre, c.apellido, c.dni, c.telefono,
          c.correo, c.localidad, c.telefono_verificado, c.created_at AS registrado_at,
          pb.id AS borrador_id, pb.paso AS borrador_paso, pb.progreso AS borrador_progreso,
          pr.edad, pr.estado AS prospecto_estado,
+         ${SQL_ESTADO_ASIGNACION} AS asignacion_estado,
          (SELECT COUNT(*) FROM cotizaciones co WHERE co.prospecto_id = c.prospecto_id) AS planes_cotizados,
          cot.id AS cot_id, cot.total_final AS cot_total_final, cot.medio_pago AS cot_medio_pago,
          pl.nombre AS cot_plan,
@@ -95,10 +140,20 @@ const CarritoAbandonadoModel = {
          AND (? = 0 OR c.telefono_verificado = 1)
          AND c.created_at >= NOW() - INTERVAL ? HOUR
          AND NOT ${SQL_TIENE_POLIZA}
-       HAVING ultima_actividad_at <= NOW() - INTERVAL ? MINUTE
+         AND COALESCE(pr.estado, '') NOT IN (?)
+       HAVING COALESCE(asignacion_estado, '') NOT IN (?)
+         AND GREATEST(ultima_actividad_at, ${SQL_INICIO_JORNADA}) <= NOW() - INTERVAL ? MINUTE
        ORDER BY ultima_actividad_at
        LIMIT ?`,
-      [soloVerificados ? 1 : 0, ventanaHoras, minutos, lote]
+      [
+        soloVerificados ? 1 : 0,
+        ventanaHoras,
+        ESTADOS_RESUELTOS,
+        ESTADOS_RESUELTOS,
+        inicioJornadaUtc,
+        minutos,
+        lote,
+      ]
     );
     return rows.map((row) => ({
       clienteId: row.cliente_id,
